@@ -69,7 +69,7 @@
     </section>
 
     <section class="recipe-card" id="V03">
-      <h2>V03　008 反転折り畳みジオード（Iso Offset = 0 → 0.008）</h2>
+      <h2>V03　008 反転折り畳みジオード（Iso Offset = 0 → 0.0015）</h2>
       <p class="muted" style="font-size:13px"><code>V03_Field008.hiplc</code> ／ 球反転＋8段折り畳み＋6段周期切欠きの連続SDF</p>
       <div class="pair">
         <figure>
@@ -77,11 +77,11 @@
           <figcaption>Iso = 0 ／ <b>1025×777×923</b>（989.0 MiB / 8.64秒 / 4,340万面）</figcaption>
         </figure>
         <figure>
-          <a href="assets/examples/V03-edit.webp"><img src="assets/examples/V03-edit.webp" width="768" height="480" loading="lazy" alt="V03 Field 008 Iso=0.008 OpenVDB (vs=0.003)"></a>
-          <figcaption>Iso = 0.008 ／ <b>1049×789×935</b>（1.18 GiB / 5.02秒 / 187万面）</figcaption>
+          <a href="assets/examples/V03-edit.webp"><img src="assets/examples/V03-edit.webp" width="768" height="480" loading="lazy" alt="V03 Field 008 Iso=0.0015 OpenVDB (vs=0.0035)"></a>
+          <figcaption>Iso = 0.0015 ／ <b>887×671×795</b>（688.5 MiB / 3.67秒 / 1,108万面）</figcaption>
         </figure>
       </div>
-      <p>ポリゴン経由の <code>VDB From Polygons</code> 往復を行わず、距離場 <code>field(@P) - iso</code> を直接ナローバンド VDB SDF として評価しています。等値オフセットを +0.008 だけ膨らませると微細な結晶凹部が閉じて外殻ジオードの構造が明瞭になります。</p>
+      <p>ポリゴン経由の <code>VDB From Polygons</code> 往復を行わず、距離場 <code>field(@P) - iso</code> を直接ナローバンド VDB SDF として評価しています。結晶凹部の深さが数ミリ単位のため、等値オフセットを +0.0015 にわずかに増やすだけで、細部の彫刻を残しつつ肉厚な板状構造へ変化します（+0.008 など大きく取りすぎると凹部が完全に埋まって外殻だけになります）。</p>
     </section>
 
     <section class="recipe-card" id="compare">
