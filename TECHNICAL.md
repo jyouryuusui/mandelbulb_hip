@@ -8,14 +8,14 @@ Web版：[技術解説](https://jyouryuusui.github.io/mandelbulb_hip/technical.h
 
 ## 1. 実装の3経路と使い分け
 
-フラクタルの細部を最初からポリゴンメッシュ化しようとすると、薄い稜線と開口部を維持するために膨大な3Dボクセル解像度が必要になります。一方、距離推定関数（DE / 近似SDF）を画素ごとのレイ上で直接評価すれば、視点近傍の細部まで高密度に描画できます。ただし、そのままでは通常のSOPジオメトリやSolaris/Karmaのマテリアル・物理ライトと直接相互作用しません。
+距離推定関数（DE / 近似SDF）を画素ごとのレイ上で直接評価すれば、カメラが極端に接近しても格子解像度に縛られず細部を描画できます。ただし、通常のSOPジオメトリやSolaris/Karmaの物理ライト・他アセットと直接相互作用させるには、OpenVDBによる3次元実体化が必要です。
 
-本検証では用途に応じて以下の3経路を個別に実装し、それぞれの得失を確認しました。処理内容が異なるため、3経路間の単純な速度比較は行っていません。
+Houdini の Volume Wrangle は Native Volume にも OpenVDB にも共通で動作するため、実体化側では一様格子ではなく OpenVDB のスパース構造（3段ナローバンド細分化）を前提としています。
 
 | 経路 | 計算単位 | 主な出力 | 適した用途 |
 | --- | --- | --- | --- |
-| SOP / CVEX（Attribute Wrangle） | 画素点と2×2サブピクセルレイ | RGB、深度、マスク、8種EXR AOV | メッシュ不要の高密度ショット、カメラ移動、距離関数の時間変形 |
-| Volume → Convert Volume → OpenVDB | 3D格子のボクセル | ポリゴンメッシュ、レベルセットSDF | SOP編集、他アセットとの接触、Solaris / Karma への持ち込み |
+| SOP / CVEX（Attribute Wrangle） | 画素点と2×2サブピクセルレイ | RGB、深度、マスク、8種EXR AOV | 極端な接写・高密度ショット、距離関数の時間変形 |
+| OpenVDB（VDB + Volume Wrangle） | スパース3Dボクセル（ナローバンド細分化） | レベルセットSDF、ポリゴンメッシュ | SOP編集、他アセットとの接触、Solaris / Karma 描画 |
 | GLSL（Fragment / Compute） | GPU画素・3Dコンピュート格子 | プレビュー動画、有限範囲のVDB | 複数数式族の高速な探索、範囲を絞ったVDB書き出し |
 
 ---
@@ -131,13 +131,26 @@ C(q;a,b,R)=\|q-a-(b-a)\,\mathrm{clamp}((q-a)\cdot(b-a)/\|b-a\|^2,0,1)\|-R.
 
 ---
 
-## 8. Volume / OpenVDB / Solaris 実体化検証
+## 8. OpenVDBによる実体化（連続DEとナローバンド細分化）
 
-[VDB の配布作例](vdb.html) は Power 8 の Fog 化、035 の Dense・Fog・SDF 比較、008 のメッシュから SDF への変換の3点です。初期格子は 72³ です。008 の配布版では `Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB` で実体化を検証しました。
+Houdini の Volume Wrangle は Native Volume にも OpenVDB にも共通で動作します。実体化の品質を左右するのは「Volume か VDB か」ではなく、**① 0/1 の二値密度ではなく連続な距離推定値（DE）を直接書き込むか**、および **② 一様格子ではなく OpenVDB のスパース構造による多段ナローバンド細分化を行うか** の2点です（[OpenVDB 3作の作例](vdb.html)）。
 
-- **等値面0の注意点**：外部を 0 とした場をそのまま VDB 化して等値面 0 を抽出すると計算領域の外箱までメッシュ化されます（Power 8 / 218³ で Dense 等値面0は 205,741 面、単純VDB等値面0は外箱込み 548,394 面）。
-- **035（320³・Karma CPU 16サンプル）での開口近傍マスク IoU 比較**：Dense直接等値面 90.06%、Fog VDB 85.81%、SDF の Karma 直接描画 83.89%、Fog→SDF→等値面 82.38%。格子化・SDF変換を経るごとに細い稜線や開口が丸まります。
-- **Gaussian再構成の参考検証**：16視点からの再構成で未使用2視点マスク IoU は 97.66% / 97.55% でしたが、細線のにじみとレンダラー間の投影差が残りました。
+```text
+Stage 1 (vs=0.024): VDB → VDB Activate (Bounds) → Volume Wrangle (DE) → Deactivate far  [0.04s /   4.0 MiB]
+Stage 2 (vs=0.006): VDB → VDB Activate (from S1) → Volume Wrangle (DE) → Deactivate far  [0.14s /  46.1 MiB]
+Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE) → Deactivate  [2.18s / 600.4 MiB]
+```
+
+035（Frame 36 / 640×400 / Karma CPU 32 spp）で CVEX 前景マスクとの IoU を比較した結果：
+
+| 035 OpenVDB 生成方式 | ボクセル幅 | アクティブ数 / メモリ | 生成時間 | ポリゴン数 | CVEX前景 IoU |
+| --- | --- | --- | --- | --- | --- |
+| 1. 一様 320³ 二値Fog → SDF → Mesh | 0.0106 | 1.18M / 9.7 MiB | 0.36 秒 | 33.4万 | 95.02% |
+| 2. 一様 320³ 連続DE直接評価 → Mesh | 0.0106 | 2.24M / 14.0 MiB | 0.16 秒 | 44.6万 | 97.89% |
+| 3. 3段ナローバンド VDB → Mesh | 0.0020 | 145.4M / 600.4 MiB | 2.36 + 3.87 秒 | 1,673万 | 99.64% |
+| 4. 同 3段ナローバンド VDB 直接Karma | 0.0020 | 145.4M / 600.4 MiB | 2.36 秒 | （変換なし） | 99.71% |
+
+`vs = 0.002` は対象バウンディングボックス換算で `1204 × 996 × 887`（密格子なら float32 単体で 4 GB 超）に相当しますが、ナローバンド評価により **2.36 秒・600.4 MiB** で生成でき、シルエット一致率は **99.6% 超** に達します。検証用シーン（V01〜V03）は [VDB_Houdini.zip](downloads/VDB_Houdini.zip) として配布しています。
 
 ---
 
@@ -169,7 +182,8 @@ Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 `map(p
 | CVEX 10作 動画（72F） | 960×600 / 24fps | 400.34 〜 5,685.18 秒 |
 | 052 0.25倍変形＋8 AOV（72F） | 960×600 / 576 EXR 書出込み | 1,695.96 秒 |
 | GLSL 8作 動画（72F） | 960×600 / 24fps / 4サンプル | 51.94 〜 54.27 秒 |
-| 035 VDBメッシュ単発描画 | 960×600 / Karma CPU / EXR | 6.611 秒 |
+| 035 3段ナローバンド OpenVDB 生成 | vs=0.002（実効 1204×996×887） | 2.36 秒（600 MiB） |
+| 035 同 OpenVDB メッシュ Karma描画 | 640×400 / Karma CPU 32 spp | 37.74 秒 |
 
 - 検証環境は Windows / Houdini 22.0.466 Indie のみです。別OS・別バージョン・Apprenticeでの動作は未確認です。
 - CVEX の配布HIP 10点は別フォルダ展開後に 96×60・スレッド上限2で第1フレームの再描画を確認しています（計 46.115 秒）。

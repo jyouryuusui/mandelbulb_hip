@@ -34,23 +34,23 @@
           <li><a href="#sec-15">5. CVEXレイマーチ構造と背景充填</a></li>
           <li><a href="#sec-18">6. シェーディング・間接光・鏡面反射検証</a></li>
           <li><a href="#sec-22">7. 時間変形の分離と32bit EXR AOV</a></li>
-          <li><a href="#sec-26">8. Volume / OpenVDB / Solaris 実体化検証</a></li>
+          <li><a href="#sec-26">8. OpenVDBによる実体化（連続DEとナローバンド細分化）</a></li>
           <li><a href="#sec-29">9. GLSL 8作の距離関数とVDB生成</a></li>
           <li><a href="#sec-32">10. 実測時間・制約・参考文献</a></li>
         </ul>
       </div>
 
       <h2 id="sec-1">1. 実装の3経路と使い分け</h2>
-      <p>フラクタルの細部を最初からポリゴンメッシュ化しようとすると、薄い稜線と開口部を維持するために膨大な3Dボクセル解像度が必要になります。一方、距離推定関数（DE / 近似SDF）を画素ごとのレイ上で直接評価すれば、視点近傍の細部まで高密度に描画できます。ただし、そのままでは通常のSOPジオメトリやSolaris/Karmaのマテリアル・物理ライトと直接相互作用しません。</p>
-      <p>本検証では用途に応じて以下の3経路を個別に実装し、それぞれの得失を確認しました。処理内容が異なるため、3経路間の単純な速度比較は行っていません。</p>
+      <p>距離推定関数（DE / 近似SDF）を画素ごとのレイ上で直接評価すれば、カメラが極端に接近しても格子解像度に縛られず細部を描画できます。ただし、通常のSOPジオメトリやSolaris/Karmaの物理ライト・他アセットと直接相互作用させるには、OpenVDBによる3次元実体化（レベルセットSDFまたはポリゴン変換）が必要です。</p>
+      <p>本検証では以下の3経路を実装し、それぞれの得失を確認しました。Houdini の Volume Wrangle は Native Volume にも OpenVDB にも共通で動作するため、実体化側では一様格子ではなく OpenVDB のスパース構造（3段ナローバンド細分化）を前提としています。</p>
       <div class="tablebox">
         <table>
           <thead>
             <tr><th>経路</th><th>計算単位</th><th>主な出力</th><th>適した用途</th></tr>
           </thead>
           <tbody>
-            <tr><td>SOP / CVEX（Attribute Wrangle）</td><td>画素点と2×2サブピクセルレイ</td><td>RGB、深度、マスク、8種EXR AOV</td><td>メッシュ不要の高密度ショット、カメラ移動、距離関数の時間変形</td></tr>
-            <tr><td>Volume → Convert Volume → OpenVDB</td><td>3D格子のボクセル</td><td>ポリゴンメッシュ、レベルセットSDF</td><td>SOP編集、他アセットとの接触、Solaris / Karma への持ち込み</td></tr>
+            <tr><td>SOP / CVEX（Attribute Wrangle）</td><td>画素点と2×2サブピクセルレイ</td><td>RGB、深度、マスク、8種EXR AOV</td><td>極端な接写・高密度ショット、距離関数の時間変形</td></tr>
+            <tr><td>OpenVDB（VDB + Volume Wrangle）</td><td>スパース3Dボクセル（ナローバンド細分化）</td><td>レベルセットSDF、ポリゴンメッシュ</td><td>SOP編集、他アセットとの接触、Solaris / Karma 描画</td></tr>
             <tr><td>GLSL（Fragment / Compute）</td><td>GPU画素・3Dコンピュート格子</td><td>プレビュー動画、有限範囲のVDB</td><td>複数数式族の高速な探索、範囲を絞ったVDB書き出し</td></tr>
           </tbody>
         </table>
@@ -278,27 +278,37 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
         <details><summary>LaTeX</summary><pre><code>c' = \mathrm{clamp}\left(\frac{c(2.51c+0.03)}{c(2.43c+0.59)+0.14},0,1\right)^{1/2.2},\quad c=\max(c,0).</code></pre></details>
       </div>
 
-      <h2 id="sec-26">8. Volume / OpenVDB / Solaris 実体化検証</h2>
+      <h2 id="sec-26">8. OpenVDBによる実体化（連続DEとナローバンド細分化）</h2>
       <figure>
-        <img src="assets/technical/035_vdb.webp" alt="035 四元数JuliaのVDB有限格子化比較" loading="lazy">
-        <figcaption>035（四元数Julia）を 320³ ボクセル格子（幅 0.010625）へ変換し、同視点のCVEX参照画像と比較した検証。</figcaption>
+        <img src="assets/technical/035_vdb.webp" alt="035 四元数JuliaのOpenVDB生成手法比較（二値Fog / 連続DE / 3段ナローバンド / CVEX基準）" loading="lazy">
+        <figcaption>035（Frame 36 / 640×400 / Karma CPU 32サンプル）における生成方式の違い。二値Fog→SDF変換（左上）に対し、連続DEの直接評価（右上）と3段ナローバンド細分化（左下）で、CVEX直接レイマーチ（右下）に匹敵する細部まで再現できます。</figcaption>
       </figure>
-      <p><a href="vdb.html">VDB 3作の配布版と比較図</a>では、V01 で Power 8 の Fog 化、V02 で 035 の Dense・Fog・SDF、V03 で 008 の等値面から SDF を作る手順を確認できます。初期格子は 72³ です。</p>
-      <p>メッシュから SDF を作る V03 では、<code>Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB</code> の経路を検証しました。</p>
-      <p>ここで注意すべき点として、Density Fog とレベルセット SDF では「値 0」の意味が異なります。外部を 0 とした場をそのまま VDB 化して等値面 0 を抽出すると、計算領域の外箱までポリゴン化されます（Power 8 / 218³ 格子での実測：Dense等値面0は 205,741 面だが、単純VDB等値面0は外箱を含み 548,394 面に膨張。等値を +10<sup>−6</sup> にずらすと外箱は消えるが 239,586 面となり形状が変化）。</p>
-      <p>また、035（320³・480×300・Karma CPU 16サンプル）で開口近傍のシルエットマスクを CVEX 参照画像と IoU 比較した結果は以下の通りです。</p>
+      <p>Houdini の Volume Wrangle は Native Volume（密格子）にも OpenVDB（スパース格子）にも共通で動作します。実体化の品質を大きく左右するのは「Volume か VDB か」ではなく、<strong>① 0/1 の二値密度ではなく連続な距離推定値（DE）を直接書き込むか</strong>、および <strong>② 一様格子ではなく OpenVDB のスパース木構造を使った多段ナローバンド細分化を行うか</strong> の2点です（<a href="vdb.html">OpenVDB 3作の作例と配布HIP</a>）。</p>
+      <ul>
+        <li><strong>一様格子＋二値Fog（0/1）の問題</strong>：内部を 1・外部を 0 とする二値密度にはサブボクセル位置の情報がないため、<code>Convert VDB (Fog → SDF)</code> で再距離化すると階段状の段差を丸める方向にエッジが太り、接写時の薄い帯や開口が欠損します。また、全体を一様 320³ で切ると大半のボクセルが空間に消費されます。</li>
+        <li><strong>連続DE＋3段ナローバンド細分化</strong>：<code>VDB (level set)</code> → <code>Volume Wrangle</code> で連続な距離推定値 <code>field(@P)</code> を評価し、表面近傍（±2.5〜3ボクセル）以外を <code>VDB Activate (Deactivate)</code> で非アクティブ化します。次段の細かい <code>VDB</code> を <code>VDB Activate (Reference / Use VDB)</code> で前段のアクティブ範囲だけ活性化して再評価することを3段階（<code>vs = 0.024 → 0.006 → 0.002</code>）繰り返します。</li>
+      </ul>
+      <pre><code>Stage 1 (vs=0.024): VDB → VDB Activate (Bounds) → Volume Wrangle (DE) → Deactivate far  [0.04s /   4.0 MiB]
+Stage 2 (vs=0.006): VDB → VDB Activate (from S1) → Volume Wrangle (DE) → Deactivate far  [0.14s /  46.1 MiB]
+Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE) → Deactivate  [2.18s / 600.4 MiB]
+  ├─ Karma 直接レベルセット描画（メッシュ化なし）
+  └─ Convert VDB (Polygons, adaptivity=0.002) → Normal → SOP / Solaris</code></pre>
+      <p>035（Frame 36 / 640×400）について、同一カメラ・Karma CPU 32サンプルで各手法を比較し、CVEX参照画像の前景マスクとの IoU を計測しました。</p>
       <div class="tablebox">
         <table>
-          <thead><tr><th>035 メッシュ生成方式</th><th class="num">CVEX参照との開口近傍 IoU</th></tr></thead>
+          <thead>
+            <tr><th>035 OpenVDB 生成方式</th><th class="num">ボクセル幅</th><th class="num">アクティブ数 / メモリ</th><th class="num">生成時間</th><th class="num">ポリゴン数</th><th class="num">CVEX前景 IoU</th></tr>
+          </thead>
           <tbody>
-            <tr><td>Dense Volume 直接等値面</td><td class="num">90.06%</td></tr>
-            <tr><td>Fog VDB 等値面</td><td class="num">85.81%</td></tr>
-            <tr><td>SDF を Karma で直接描画</td><td class="num">83.89%</td></tr>
-            <tr><td>Fog → SDF → 等値面</td><td class="num">82.38%</td></tr>
+            <tr><td>1. 一様 320³ 二値Fog → SDF → Mesh</td><td class="num">0.0106</td><td class="num">1.18M / 9.7 MiB</td><td class="num">0.36 秒</td><td class="num">33.4万</td><td class="num">95.02%</td></tr>
+            <tr><td>2. 一様 320³ 連続DE直接評価 → Mesh</td><td class="num">0.0106</td><td class="num">2.24M / 14.0 MiB</td><td class="num">0.16 秒</td><td class="num">44.6万</td><td class="num">97.89%</td></tr>
+            <tr><td>3. 3段ナローバンド VDB → Mesh</td><td class="num">0.0020</td><td class="num">145.4M / 600.4 MiB</td><td class="num">2.36 + 3.87 秒</td><td class="num">1,673万</td><td class="num">99.64%</td></tr>
+            <tr><td>4. 同 3段ナローバンド VDB 直接Karma</td><td class="num">0.0020</td><td class="num">145.4M / 600.4 MiB</td><td class="num">2.36 秒</td><td class="num">（変換なし）</td><td class="num">99.71%</td></tr>
           </tbody>
         </table>
       </div>
-      <p>格子化とSDF変換を経るごとに細い稜線や小さな開口が丸まり、後からSDFスムージングをかけても失われた細部は復元できません。なお、別検証として16視点（12周回＋4近接）からの Gaussian 再構成も試み、未使用2視点でのマスク IoU は 97.66% / 97.55% でしたが、細いエッジのにじみやレンダラー間の投影差が残るため、汎用解とは結論づけていません。</p>
+      <p>Stage 3 の <code>vs = 0.002</code> は対象バウンディングボックス換算で <code>1204 × 996 × 887</code>（密格子なら float32 単体で 4 GB 超）に相当しますが、ナローバンドのみを評価するため <strong>2.36 秒・600.4 MiB</strong> で生成でき、シルエット一致率は <strong>99.6% 超</strong> に達します。なお、Karma で VDB SDF を直接描画するとメッシュ変換を省けますが、薄い稜線の掠め角で内部クランプ由来の微細な段差が出やすいため、鏡面反射の滑らかさを優先する場合はポリゴン変換＋頂点法線（または再正規化）が安定します。</p>
+      <p>また、密度場（Fog）を等値面 0 で抽出すると外部の 0 領域まで拾って計算領域の外箱がポリゴン化されるため、等値面抽出には必ず符号付きレベルセット（内部負・外部正）か Fog 用の 0.5 を使います。</p>
 
       <h2 id="sec-29">9. GLSL 8作の距離関数とVDB生成</h2>
       <p><a href="downloads.html#glsl">配布用の共通環境（HIP・HDA・GLSL・Python）</a>は固定カメラの軽量 PNG と立体の書き出しに対応します。以下は制作時の条件です。</p>
@@ -330,7 +340,8 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
             <tr><td>CVEX 10作 動画（72F）</td><td>960×600 / 24fps（<a href="measurement.html">全件一覧</a>）</td><td class="num">400.34 〜 5,685.18 秒</td></tr>
             <tr><td>052 0.25倍変形＋8 AOV（72F）</td><td>960×600 / 576 EXR 書出込み</td><td class="num">1,695.96 秒</td></tr>
             <tr><td>GLSL 8作 動画（72F）</td><td>960×600 / 24fps / 4サンプル</td><td class="num">51.94 〜 54.27 秒</td></tr>
-            <tr><td>035 VDBメッシュ単発描画</td><td>960×600 / Karma CPU / EXR</td><td class="num">6.611 秒</td></tr>
+            <tr><td>035 3段ナローバンド OpenVDB 生成</td><td>vs=0.002（実効 1204×996×887）</td><td class="num">2.36 秒（600 MiB）</td></tr>
+            <tr><td>035 同 OpenVDB メッシュ Karma描画</td><td>640×400 / Karma CPU 32 spp</td><td class="num">37.74 秒</td></tr>
           </tbody>
         </table>
       </div>

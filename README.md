@@ -6,7 +6,9 @@ Houdini 22（Windows）を使い、Attribute Wrangle（CVEX）による画素ご
 
 ## 公開しているもの
 
-- **入門用 HIP（標準 Power 8）**：[Mandelbulb_Power8_reader_sample.zip](https://jyouryuusui.github.io/mandelbulb_hip/downloads/Mandelbulb_Power8_reader_sample.zip)（HIP・シーン生成コード・再描画スクリプト・参考PNG）
+- **入門用 HIP（標準 Power 8 CVEX）**：[Mandelbulb_Power8_reader_sample.zip](https://jyouryuusui.github.io/mandelbulb_hip/downloads/Mandelbulb_Power8_reader_sample.zip)（HIP・シーン生成コード・再描画スクリプト・参考PNG）
+- **OpenVDB ナローバンド実体化（3点）**：[VDB_Houdini.zip](https://jyouryuusui.github.io/mandelbulb_hip/downloads/VDB_Houdini.zip)（`V01_Power8`・`V02_Julia035`・`V03_Field008`、連続DE＋3段ナローバンド細分化）
+- **GLSL 共通環境（8点）**：[GLSL_Houdini.zip](https://jyouryuusui.github.io/mandelbulb_hip/downloads/GLSL_Houdini.zip)（共通 HIP・HDA・GLSL・Python）
 - **CVEX 直接レイマーチ作例（10点）**：動画・静止画・距離関数解説・HIP ZIP（`002`〜`052`）
 - **GLSL 探索作例（8点）**：[A01〜A08 共通の HIP・HDA・GLSL・Python](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html#glsl) ／ 1変数の変更例と PNG・SDF 出力
 - **Volume Wrangle / OpenVDB（3点）**：[Power 8・035・008 の比較](https://jyouryuusui.github.io/mandelbulb_hip/vdb.html) ／ [HIP・VEX・Python](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html#vdb)

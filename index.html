@@ -23,7 +23,7 @@
       <div>
         <div class="kicker">Houdini 22 / CVEX · OpenVDB · GLSL</div>
         <h1>Houdiniによる3Dフラクタル描画と実体化の検証</h1>
-        <p class="hero-lead">Attribute Wrangle（CVEX）による画素ごとの直接レイマーチ、Volume/OpenVDBによるメッシュ化、GLSLによるGPU探索の3経路を検証した記録です。3経路とも手元で試せるシーンとコードを配布しています。</p>
+        <p class="hero-lead">Attribute Wrangle（CVEX）による画素ごとの直接レイマーチ、OpenVDB（Volume Wrangle＋3段ナローバンド細分化）による実体化、GLSLによるGPU探索の3経路を検証した記録です。3経路とも手元で試せるシーンとコードを配布しています。</p>
         <div class="links">
           <a class="button primary" href="downloads.html">HIP・コードを入手</a>
           <a class="button" href="technical.html">技術解説を読む</a>
@@ -60,10 +60,10 @@
             <td>高密度な細部をメッシュなしで直接描画。HIP 10点＋入門1点を配布。</td>
           </tr>
           <tr>
-            <td>Volume Wrangle → Convert VDB など</td>
-            <td>3Dボクセル格子</td>
-            <td>ポリゴンメッシュ、Fog、SDF</td>
-            <td>SOP編集やSolaris/Karma持ち込み用。格子解像度により細部が丸まる。</td>
+            <td>OpenVDB（VDB + Volume Wrangle）</td>
+            <td>スパース3Dボクセル（3段ナローバンド細分化）</td>
+            <td>レベルセットSDF、ポリゴンメッシュ</td>
+            <td>連続DE評価と多段細分化で高精細に実体化。SOP編集・Karma向け（3作配布）。</td>
           </tr>
           <tr>
             <td>GLSL（Fragment / Compute）</td>
@@ -211,28 +211,28 @@
       </article>
     </div>
 
-    <h2 id="vdb">Volume Wrangle / OpenVDB 作例（3点・HIP ＋ Python）</h2>
-    <p class="muted">Houdini だけで開けます。下の画像は配布シーンの初期格子 72³ から取り出したメッシュです。<a class="text-link" href="downloads.html#vdb">3作共通の ZIP と書き出し手順</a></p>
+    <h2 id="vdb">OpenVDB ナローバンド実体化作例（3点・HIP ＋ Python）</h2>
+    <p class="muted">Volume Wrangle で連続距離推定値（DE/SDF）を直接 OpenVDB に書き込み、3段ナローバンド細分化（<code>vs = 0.003</code> / Karma CPU 32 spp）で描画した作例です。<a class="text-link" href="downloads.html#vdb">3作共通の ZIP と書き出し手順</a></p>
     <div class="grid">
       <article class="card">
         <a href="vdb.html#V01">
-          <img src="assets/examples/V01-0.webp" alt="V01 Power 8 の Fog VDB" loading="lazy" width="768" height="480">
-          <span class="card-title"><span class="id">V01</span>Power 8 の Fog VDB</span>
-          <p class="card-desc">反復で内外を判定し、密度 0.5 の面を取り出す。</p>
+          <img src="assets/examples/V01-0.webp" alt="V01 標準 Mandelbulb（Power 8 / 5）" loading="lazy" width="768" height="480">
+          <span class="card-title"><span class="id">V01</span>標準 Mandelbulb（Power 8 / 5）</span>
+          <p class="card-desc">連続DE＋3段ナローバンド（733×719×725 / 277 MiB）</p>
         </a>
       </article>
       <article class="card">
         <a href="vdb.html#V02">
-          <img src="assets/examples/V02-1.webp" alt="V02 四元数 Julia の Fog と SDF" loading="lazy" width="768" height="480">
-          <span class="card-title"><span class="id">V02</span>四元数 Julia の Fog と SDF</span>
-          <p class="card-desc">035 の同じ格子を3通りでメッシュ化し、穴の残り方を比べる。</p>
+          <img src="assets/examples/V02-0.webp" alt="V02 035 四元数Julia集合" loading="lazy" width="768" height="480">
+          <span class="card-title"><span class="id">V02</span>035 四元数Julia集合（Slice W）</span>
+          <p class="card-desc">CVEXと同一カメラ・連続DE直接評価（808×668×598 / 238 MiB）</p>
         </a>
       </article>
       <article class="card">
         <a href="vdb.html#V03">
-          <img src="assets/examples/V03-0.webp" alt="V03 008 のメッシュから SDF を生成" loading="lazy" width="768" height="480">
-          <span class="card-title"><span class="id">V03</span>008 のメッシュから SDF を生成</span>
-          <p class="card-desc">切り出す値を変え、SDF に変換してから再び面に戻す。</p>
+          <img src="assets/examples/V03-0.webp" alt="V03 008 反転折り畳みジオード" loading="lazy" width="768" height="480">
+          <span class="card-title"><span class="id">V03</span>008 反転折り畳みジオード（Iso）</span>
+          <p class="card-desc">連続SDFをナローバンド直接評価（1025×777×923 / 989 MiB）</p>
         </a>
       </article>
     </div>
