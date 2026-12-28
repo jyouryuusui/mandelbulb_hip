@@ -1,0 +1,661 @@
+{
+  "version": "2026-12-28",
+  "selected": [
+    {
+      "id": "002",
+      "en": "The Shear Descent",
+      "jp": "せん断された下降坑",
+      "desc": "高さに応じたせん断と階層反復。フラクタル形状から奥行きと下降する空間が生まれる。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 685.355,
+      "frames": 72,
+      "movie_sha": "699654bddfc6102a87a03db5e1f4713e7e2ce0686586a561fd2b2267ba08bea8",
+      "movie_bytes": 2885330,
+      "preview_bytes": 343102,
+      "preview_sha": "613fe969f3604c38e389e9a3f07cd4bfc45925d1359bd15373017b902ea2100f",
+      "group": "cvex"
+    },
+    {
+      "id": "009",
+      "en": "Travertine Weave",
+      "jp": "トラバーチンの織構造",
+      "desc": "Gyroid系の階層場に局所の開口を加え、連続した曲面と細部を両立させた。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 1018.693,
+      "frames": 72,
+      "movie_sha": "c76e0c298803c1d49f958eb19a3de1858630078686ef0814a0ccd70143de3e4f",
+      "movie_bytes": 6186718,
+      "preview_bytes": 834476,
+      "preview_sha": "d54b03eb84ae8b20b6d618039f6f26a3629ce007c8532e187b28d7b0decb5381",
+      "group": "cvex"
+    },
+    {
+      "id": "010",
+      "en": "The Coiled Sluice",
+      "jp": "螺旋水路",
+      "desc": "角度と高さで変化する半径の場と自己相似の切り込み。中心の開口に向かう等速カメラ。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 671.136,
+      "frames": 72,
+      "movie_sha": "d285be6d45c6a21bace2a1d30ba9a9a543fec408c5949d95619e4c953af4df98",
+      "movie_bytes": 6633856,
+      "preview_bytes": 893414,
+      "preview_sha": "d7721413552044ba523b0d45cbac36d419ca01f5e3f7a86d0551e44d5e6639af",
+      "group": "cvex"
+    },
+    {
+      "id": "017",
+      "en": "The Torsion Forum",
+      "jp": "ねじれの回廊",
+      "desc": "回転再帰による大きな曲面と、小さな開口が重なる構成。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 679.421,
+      "frames": 72,
+      "movie_sha": "78cb4ebbe9815c7bfd46f04e6a98681fd8bff4fde89474f9c1519d934614248f",
+      "movie_bytes": 5730903,
+      "preview_bytes": 445456,
+      "preview_sha": "c3f7b39e70def88fb536bc6cea219cf849ff9905bcc69d27dc8a4c7b326f2845",
+      "group": "cvex"
+    },
+    {
+      "id": "018",
+      "en": "The Fault of Mirrors",
+      "jp": "鏡の断層",
+      "desc": "座標の折り返し・拡大・回転を反復し、凹凸から複雑な有機的構造を作る。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 400.34,
+      "frames": 72,
+      "movie_sha": "c102172e7db1b5e36c95a5bbd46a1d740d9643839580c3ef2076ff092b5df75d",
+      "movie_bytes": 6004762,
+      "preview_bytes": 824480,
+      "preview_sha": "584dd8bd65fd69e777c18212c618a603c845acc4a8bd1b2b6e3732551dc30961",
+      "group": "cvex"
+    },
+    {
+      "id": "019",
+      "en": "The Archive of Ledges",
+      "jp": "断面の回廊",
+      "desc": "自己相似の層と開口の断面を読ませる構図。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 610.467,
+      "frames": 72,
+      "movie_sha": "f5e6ce8fe8c1aa504f94a075391c4368bb8bae2721bb52de9de23efae6157c60",
+      "movie_bytes": 7531016,
+      "preview_bytes": 678521,
+      "preview_sha": "5b1442df6e389b97f170daff83dcf339e328d5164ca0a4008cfe7a20c042bb10",
+      "group": "cvex"
+    },
+    {
+      "id": "033",
+      "en": "Axis Fold",
+      "jp": "軸方向の折り畳み",
+      "desc": "回転・折り返しによる反復形状。赤い光沢素材とゆっくりした回り込み。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 2521.462,
+      "frames": 72,
+      "movie_sha": "7ec517da3ba3a4a1d5eff2846cc516f1960b47320deb21044df7f2dece9ca193",
+      "movie_bytes": 5330626,
+      "preview_bytes": 680346,
+      "preview_sha": "1c861e9ee2e554b55cad9933b1117ca7ff785f48b1288570f3bd10e37b2c1090",
+      "group": "cvex"
+    },
+    {
+      "id": "035",
+      "en": "Quaternion Palimpsest",
+      "jp": "四元数の重層空間",
+      "desc": "四元数Julia反復の3次元切片。Power 8とは異なる数式で有機的なアーチを作る。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 881.167,
+      "frames": 72,
+      "movie_sha": "73f2570d8eb4db551a6d5cb9279317c984961dcd187bf915680a0d91e950a3f7",
+      "movie_bytes": 5222084,
+      "preview_bytes": 638778,
+      "preview_sha": "f0500d941d700a5a411573ddb3abeb1507a1d7c6a5cd2290eabd0feb3016feb9",
+      "group": "cvex"
+    },
+    {
+      "id": "043",
+      "en": "Pentagonal Drift",
+      "jp": "五角の漂流",
+      "desc": "五角対称を含む座標操作の階層構造。原版のカラーを維持して再調整。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 5685.181,
+      "frames": 72,
+      "movie_sha": "c7e9a10ba6db0ed13c97938b5d654df8ad22f24d8f4549e285e88bb80704a701",
+      "movie_bytes": 3808471,
+      "preview_bytes": 597499,
+      "preview_sha": "b56877fbecf4df6d9b767c6f609bab5d4875b9fe2e346bcdf890bb48d4339ee9",
+      "group": "cvex"
+    },
+    {
+      "id": "052",
+      "en": "Riven Continuum",
+      "jp": "裂け目の連続体",
+      "desc": "三角関数を使う階層的な稜線場。形状変数のみ0.25倍速、カメラ移動と背景充填を維持した最終候補。",
+      "renderer": "Houdini / CVEX",
+      "seconds": 1695.959,
+      "frames": 72,
+      "movie_sha": "c7f3df601eda2dbaff8bcc90d75e131602d6c7259712e6e4f44842f4ef7239a8",
+      "movie_bytes": 2057491,
+      "preview_bytes": 451571,
+      "preview_sha": "94c6eb59191ea13b7034f4baa443231af172cf7a4c87477566568b01c328d18b",
+      "group": "cvex"
+    },
+    {
+      "id": "A01",
+      "en": "Alloy",
+      "jp": "合金",
+      "desc": "Mandelboxの座標を箱の内側に折り返し、中心からの距離に応じて拡大します。折り返しのたびに回転を加え、金属の断面のような層を作りました。",
+      "renderer": "GLSL",
+      "seconds": 54.078,
+      "frames": 72,
+      "movie_sha": "9fc8f19916d359c609bdbcfb0c5c536c1c270cf047c36155b994dddf0b543603",
+      "movie_bytes": 5835407,
+      "preview_bytes": 642534,
+      "preview_sha": "99d8c0ac458b8d12ef3ccc588e82746b7966d17f46383a9264483a94d8d2df87",
+      "group": "glsl"
+    },
+    {
+      "id": "A02",
+      "en": "Porous Reef",
+      "jp": "多孔質の環礁",
+      "desc": "格子状に並べた空間を、中心に近いほど大きく引き伸ばします。反転と回転を繰り返すことで、サンゴ礁のように小さな穴が連なる形を描きました。",
+      "renderer": "GLSL",
+      "seconds": 54.27,
+      "frames": 72,
+      "movie_sha": "dba057fbdf0b5b04168aa0d01e440f1073904bff851948f002fa99bfab140f9a",
+      "movie_bytes": 5866137,
+      "preview_bytes": 865608,
+      "preview_sha": "d9d6e0989c23e2de2a00749b7dbc4b7ee7271f7167fddba31483a4cd3f5fc98c",
+      "group": "glsl"
+    },
+    {
+      "id": "A03",
+      "en": "Helix",
+      "jp": "螺旋",
+      "desc": "円環を16方向に分け、各区画でメンガースポンジと同じように座標を折り畳みます。細かな穴がリングに沿って連なる様子を追えます。",
+      "renderer": "GLSL",
+      "seconds": 52.03,
+      "frames": 72,
+      "movie_sha": "f0f413cd8aaefb3593241e3e5235f77a8050c417b4d7dc1e73bb7a539059e46f",
+      "movie_bytes": 4079717,
+      "preview_bytes": 430228,
+      "preview_sha": "c3c2739e0dd62fd68de0e92ab3d5934640e6f44768b5a304d219e3b5e5557d25",
+      "group": "glsl"
+    },
+    {
+      "id": "A04",
+      "en": "Pearl",
+      "jp": "真珠",
+      "desc": "方向ごとに幅の異なる箱の中に座標を折り返します。薄い円筒と平面の組み合わせから、丸い空洞が繰り返し現れます。",
+      "renderer": "GLSL",
+      "seconds": 54.223,
+      "frames": 72,
+      "movie_sha": "14e9c93b4e1034a1d960107088b276d4d1dfe26dc1bbb3069faa7a32e10573de",
+      "movie_bytes": 2913251,
+      "preview_bytes": 467174,
+      "preview_sha": "b2daab5818d845b995f600071c5f5bd82e41f895ae5b615382c68bd72d3846b9",
+      "group": "glsl"
+    },
+    {
+      "id": "A05",
+      "en": "Saffron",
+      "jp": "サフラン",
+      "desc": "座標を回転させてから各軸を並べ替え、細長い箱を繰り返し配置します。大きな結晶の中に小さな結晶が現れる構造です。",
+      "renderer": "GLSL",
+      "seconds": 51.94,
+      "frames": 72,
+      "movie_sha": "f2e8beb7258ed897a7d84a96e3bac7ea3d195fcaa0326ff96ae031fb913d395b",
+      "movie_bytes": 5600446,
+      "preview_bytes": 730242,
+      "preview_sha": "8bac915ffcd1da3fcc23851095c0258627235e76945b79afcecf5ba61171d269",
+      "group": "glsl"
+    },
+    {
+      "id": "A06",
+      "en": "Verdigris",
+      "jp": "緑青",
+      "desc": "球面座標の角度を7倍にする式をもとに、緯度と経度の変化を別々に調整しました。ねじれを加えると、渦の中にさらに小さな渦が現れます。",
+      "renderer": "GLSL",
+      "seconds": 54.231,
+      "frames": 72,
+      "movie_sha": "58c6108e3f78c3142fb1d6f679cf7bc3005e8317d1c0160c8244dd2c0c26cfc8",
+      "movie_bytes": 6777882,
+      "preview_bytes": 926191,
+      "preview_sha": "9644b54cedde45adc6753540b2585a491b479d67ba109f9802a36feb8b6fa762",
+      "group": "glsl"
+    },
+    {
+      "id": "A07",
+      "en": "Strata",
+      "jp": "地層",
+      "desc": "水平に繰り返す格子の中に、厚みの異なる箱で床と縁を作ります。各段のくぼみが、地層のように積み重なる構造を際立たせます。",
+      "renderer": "GLSL",
+      "seconds": 54.068,
+      "frames": 72,
+      "movie_sha": "e4c6b7888756b6ab426c02fd147fc37e99dbeb8b388a3262275643fd0ca427f2",
+      "movie_bytes": 9857907,
+      "preview_bytes": 1446506,
+      "preview_sha": "5b3592c43755284fda466c982c2cb3838f61c0ee6ea77e91e5213be4c9c894e1",
+      "group": "glsl"
+    },
+    {
+      "id": "A08",
+      "en": "Oculus",
+      "jp": "円孔",
+      "desc": "中心の周りを12分割し、各区画に床と縁を重ねます。半径を周期的に変化させて、円形の開口部を囲む段差を描きました。",
+      "renderer": "GLSL",
+      "seconds": 53.175,
+      "frames": 72,
+      "movie_sha": "d5b78f3179b626a0b5038fbc65bddb05b79de866012af39b8ced7920ae068f45",
+      "movie_bytes": 5012903,
+      "preview_bytes": 706957,
+      "preview_sha": "368aa18f0184fed6437d60f57e66a573eac0178c248536c0290c333c08f19708",
+      "group": "glsl"
+    }
+  ],
+  "archive": [
+    {
+      "id": "001",
+      "title": "The Resonant Annulus",
+      "ja": "銅の共鳴環",
+      "status": "試作・未選定",
+      "image": "assets/archive/001.webp"
+    },
+    {
+      "id": "002",
+      "title": "The Shear Descent",
+      "ja": "せん断された下降坑",
+      "status": "選定作品の試行",
+      "image": "assets/archive/002.webp"
+    },
+    {
+      "id": "003",
+      "title": "The Polar Crypt",
+      "ja": "七極の地下聖堂",
+      "status": "試作・未選定",
+      "image": "assets/archive/003.webp"
+    },
+    {
+      "id": "004",
+      "title": "Bronze Descent",
+      "ja": "青銅の下降坑",
+      "status": "試作・未選定",
+      "image": "assets/archive/004.webp"
+    },
+    {
+      "id": "005",
+      "title": "Nacre Rotunda",
+      "ja": "真珠層の円形殿",
+      "status": "試作・未選定",
+      "image": "assets/archive/005.webp"
+    },
+    {
+      "id": "006",
+      "title": "Atlas Refraction",
+      "ja": "折り返す断崖",
+      "status": "試作・未選定",
+      "image": "assets/archive/006.webp"
+    },
+    {
+      "id": "007",
+      "title": "The Logarithmic Conch",
+      "ja": "対数の巻き貝",
+      "status": "試作・未選定",
+      "image": "assets/archive/007.webp"
+    },
+    {
+      "id": "008",
+      "title": "The Petrified Inversion",
+      "ja": "石化した反転",
+      "status": "試作・未選定",
+      "image": "assets/archive/008.webp"
+    },
+    {
+      "id": "009",
+      "title": "Travertine Weave",
+      "ja": "トラバーチンの織構造",
+      "status": "選定作品の試行",
+      "image": "assets/archive/009.webp"
+    },
+    {
+      "id": "010",
+      "title": "The Coiled Sluice",
+      "ja": "螺旋水路",
+      "status": "選定作品の試行",
+      "image": "assets/archive/010.webp"
+    },
+    {
+      "id": "011",
+      "title": "The Sintered Membrane",
+      "ja": "焼結した薄膜",
+      "status": "試作・未選定",
+      "image": "assets/archive/011.webp"
+    },
+    {
+      "id": "012",
+      "title": "Strata Relay",
+      "ja": "地層の中継",
+      "status": "試作・未選定",
+      "image": "assets/archive/012.webp"
+    },
+    {
+      "id": "013",
+      "title": "The Calcite Buttress",
+      "ja": "方解石の控え壁",
+      "status": "試作・未選定",
+      "image": "assets/archive/013.webp"
+    },
+    {
+      "id": "014",
+      "title": "The Diamond Delta",
+      "ja": "ダイヤモンドの三角州",
+      "status": "試作・未選定",
+      "image": "assets/archive/014.webp"
+    },
+    {
+      "id": "015",
+      "title": "The Lacunar Canopy",
+      "ja": "空隙の天蓋",
+      "status": "試作・未選定",
+      "image": "assets/archive/015.webp"
+    },
+    {
+      "id": "016",
+      "title": "The Power Eight Braces",
+      "ja": "八乗の支持構造",
+      "status": "試作・未選定",
+      "image": "assets/archive/016.webp"
+    },
+    {
+      "id": "017",
+      "title": "The Torsion Forum",
+      "ja": "ねじれの回廊",
+      "status": "選定作品の試行",
+      "image": "assets/archive/017.webp"
+    },
+    {
+      "id": "018",
+      "title": "The Fault of Mirrors",
+      "ja": "鏡の断層",
+      "status": "選定作品の試行",
+      "image": "assets/archive/018.webp"
+    },
+    {
+      "id": "019",
+      "title": "The Archive of Ledges",
+      "ja": "断面の回廊",
+      "status": "選定作品の試行",
+      "image": "assets/archive/019.webp"
+    },
+    {
+      "id": "020",
+      "title": "The Descending Cornice",
+      "ja": "下りゆくコーニス",
+      "status": "試作・未選定",
+      "image": "assets/archive/020.webp"
+    },
+    {
+      "id": "021",
+      "title": "The Crown Of The Escarpment",
+      "ja": "断崖の冠",
+      "status": "試作・未選定",
+      "image": "assets/archive/021.webp"
+    },
+    {
+      "id": "022",
+      "title": "The Braided Buttresses",
+      "ja": "編まれた控え壁",
+      "status": "試作・未選定",
+      "image": "assets/archive/022.webp"
+    },
+    {
+      "id": "023",
+      "title": "The Strata Of Folded Light",
+      "ja": "折り畳まれた光の地層",
+      "status": "試作・未選定",
+      "image": "assets/archive/023.webp"
+    },
+    {
+      "id": "024",
+      "title": "The Refracted Quarry",
+      "ja": "屈折する採石場",
+      "status": "試作・未選定",
+      "image": "assets/archive/024.webp"
+    },
+    {
+      "id": "025",
+      "title": "Cantilevered Canopy",
+      "ja": "片持ちの天蓋",
+      "status": "試作・未選定",
+      "image": "assets/archive/025.webp"
+    },
+    {
+      "id": "026",
+      "title": "Cinnabar Excavation",
+      "ja": "辰砂の掘削",
+      "status": "試作・未選定",
+      "image": "assets/archive/026.webp"
+    },
+    {
+      "id": "027",
+      "title": "The Penumbra Ridge",
+      "ja": "半影の稜線",
+      "status": "試作・未選定",
+      "image": "assets/archive/027.webp"
+    },
+    {
+      "id": "028",
+      "title": "Interchange District",
+      "ja": "交差する区画",
+      "status": "試作・未選定",
+      "image": "assets/archive/028.webp"
+    },
+    {
+      "id": "029",
+      "title": "Radial Civic Forum",
+      "ja": "放射状の広場",
+      "status": "試作・未選定",
+      "image": "assets/archive/029.webp"
+    },
+    {
+      "id": "030",
+      "title": "Forked Metro Terraces",
+      "ja": "分岐する地下鉄テラス",
+      "status": "試作・未選定",
+      "image": "assets/archive/030.webp"
+    },
+    {
+      "id": "031",
+      "title": "Curve Study — Full",
+      "ja": "曲面試行・全要素",
+      "status": "試作・未選定",
+      "image": "assets/archive/031.webp"
+    },
+    {
+      "id": "032",
+      "title": "Orbit Feedback",
+      "ja": "軌道フィードバック",
+      "status": "試作・未選定",
+      "image": "assets/archive/032.webp"
+    },
+    {
+      "id": "033",
+      "title": "Axis Fold",
+      "ja": "軸方向の折り畳み",
+      "status": "選定作品の試行",
+      "image": "assets/archive/033.webp"
+    },
+    {
+      "id": "034",
+      "title": "Saddle Shear",
+      "ja": "鞍面のせん断",
+      "status": "試作・未選定",
+      "image": "assets/archive/034.webp"
+    },
+    {
+      "id": "035",
+      "title": "Quaternion Palimpsest",
+      "ja": "四元数の重層空間",
+      "status": "選定作品の試行",
+      "image": "assets/archive/035.webp"
+    },
+    {
+      "id": "036",
+      "title": "Inversion Synod",
+      "ja": "反転する集会",
+      "status": "試作・未選定",
+      "image": "assets/archive/036.webp"
+    },
+    {
+      "id": "037",
+      "title": "Coupled Cubic Gyre",
+      "ja": "結合三次の渦",
+      "status": "試作・未選定",
+      "image": "assets/archive/037.webp"
+    },
+    {
+      "id": "038",
+      "title": "Cubic Caustic",
+      "ja": "三次のコースティクス",
+      "status": "試作・未選定",
+      "image": "assets/archive/038.webp"
+    },
+    {
+      "id": "039",
+      "title": "Drifting Inverse Cells",
+      "ja": "漂う逆変換セル",
+      "status": "試作・未選定",
+      "image": "assets/archive/039.webp"
+    },
+    {
+      "id": "040",
+      "title": "Precessing Weft",
+      "ja": "歳差運動する横糸",
+      "status": "試作・未選定",
+      "image": "assets/archive/040.webp"
+    },
+    {
+      "id": "041",
+      "title": "Spindle Court",
+      "ja": "紡錘の中庭",
+      "status": "試作・未選定",
+      "image": "assets/archive/041.webp"
+    },
+    {
+      "id": "042",
+      "title": "Silk Of Cross Terms",
+      "ja": "交差項の絹",
+      "status": "試作・未選定",
+      "image": "assets/archive/042.webp"
+    },
+    {
+      "id": "043",
+      "title": "Pentagonal Drift",
+      "ja": "五角の漂流",
+      "status": "選定作品の試行",
+      "image": "assets/archive/043.webp"
+    },
+    {
+      "id": "044",
+      "title": "Lacuna Of The Estuary",
+      "ja": "河口の空隙",
+      "status": "試作・未選定",
+      "image": "assets/archive/044.webp"
+    },
+    {
+      "id": "045",
+      "title": "Vane Cascade",
+      "ja": "羽根の連なり",
+      "status": "試作・未選定",
+      "image": "assets/archive/045.webp"
+    },
+    {
+      "id": "046",
+      "title": "Folding Meridian",
+      "ja": "折り畳まれる子午線",
+      "status": "試作・未選定",
+      "image": "assets/archive/046.webp"
+    },
+    {
+      "id": "047",
+      "title": "Cyclic Spindle",
+      "ja": "循環する紡錘",
+      "status": "試作・未選定",
+      "image": "assets/archive/047.webp"
+    },
+    {
+      "id": "048",
+      "title": "Vesper Interchange",
+      "ja": "夕暮れの交差点",
+      "status": "試作・未選定",
+      "image": "assets/archive/048.webp"
+    },
+    {
+      "id": "049",
+      "title": "Counterwoven Vault",
+      "ja": "逆向きに編まれたヴォールト",
+      "status": "試作・未選定",
+      "image": "assets/archive/049.webp"
+    },
+    {
+      "id": "050",
+      "title": "Cubic Afterimage",
+      "ja": "三次の残像",
+      "status": "試作・未選定",
+      "image": "assets/archive/050.webp"
+    },
+    {
+      "id": "051",
+      "title": "Axial Lacuna",
+      "ja": "軸方向の空隙",
+      "status": "試作・未選定",
+      "image": "assets/archive/051.webp"
+    },
+    {
+      "id": "052",
+      "title": "Riven Continuum",
+      "ja": "裂け目の連続体",
+      "status": "選定作品の試行",
+      "image": "assets/archive/052.webp"
+    },
+    {
+      "id": "053",
+      "title": "The Pleated Inversion",
+      "ja": "ひだの反転",
+      "status": "試作・未選定",
+      "image": "assets/archive/053.webp"
+    },
+    {
+      "id": "054",
+      "title": "Helical Choir",
+      "ja": "螺旋の合唱",
+      "status": "試作・未選定",
+      "image": "assets/archive/054.webp"
+    },
+    {
+      "id": "055",
+      "title": "Reflected Nacre",
+      "ja": "反射する真珠層",
+      "status": "試作・未選定",
+      "image": "assets/archive/055.webp"
+    },
+    {
+      "id": "056",
+      "title": "Meridian Palimpsest",
+      "ja": "子午線の重層",
+      "status": "試作・未選定",
+      "image": "assets/archive/056.webp"
+    },
+    {
+      "id": "057",
+      "title": "Drift Organ",
+      "ja": "漂うオルガン",
+      "status": "試作・未選定",
+      "image": "assets/archive/057.webp"
+    }
+  ],
+  "download_count": 10,
+  "download_bytes": 310905,
+  "power8_zip": "Mandelbulb_Power8_reader_sample.zip"
+}
