@@ -111,6 +111,7 @@
       <p>配布中の10作品（<code>002</code>〜<code>052</code>）の有効な距離関数の構成です。<i>R</i><sub><i>x</i></sub>, <i>R</i><sub><i>y</i></sub>, <i>R</i><sub><i>z</i></sub> は各軸の回転行列（単位：rad）を表します。各式のパラメータ1行変更による変化は <a href="learn.html#recipes">パラメータ検証</a> で画像比較できます。</p>
 
       <h3 id="work-002">002：剪断ボックスと6段スロット（<a href="works/002.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/002.html"><img src="assets/stills/002.webp" alt="002 剪断ボックスと6段スロット" loading="lazy" width="960" height="600"></a>
       <p>球面べき乗ではなく、剪断変形した箱から6段の多尺度スロットを差し引く構成です。最後に深さ方向へ曲がる箱 <code>drop</code> を引き、ステップ安全率として 0.85 を掛けています。</p>
       <pre><code>q.x = p.x + 0.21*p.z + 0.10*sin(3.2*p.y);  q.y = p.y + 0.22*p.z;
 d = B(q, (1.34, 1.25, 1.65));  k = 1;
@@ -121,6 +122,7 @@ d = max(d, -slot / k);  k *= 2.73;  q = Rz(0.075) * q;
 // 最後に開口ボックスを差し引き D = 0.85 * max(d, -drop)</code></pre>
 
       <h3 id="work-009">009：多解像度Gyroid曲面（<a href="works/009.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/009.html"><img src="assets/stills/009.webp" alt="009 多解像度Gyroid曲面" loading="lazy" width="960" height="600"></a>
       <p>近似Gyroid場 <i>G</i>(<i>x</i>, <i>y</i>, <i>z</i>) と楕円外殻の共通部分を取り、4段の回転・高周波化（<i>s</i> × 2.61）で孔を細分化し、2本のカプセル（半径 0.29 / 0.20）で開口を抜きます（最終係数 0.61）。三角関数場は距離の勾配が一定でないため、狭い孔ではマーチ歩幅と停止閾値の影響を受けやすくなります。</p>
       <div class="math-display">
         <img alt="G(x,y,z)=\sin x\cos y+\sin y\cos z+\sin z\cos x" class="formula" loading="lazy" src="assets/math/formula-06-1.svg">
@@ -128,12 +130,15 @@ d = max(d, -slot / k);  k *= 2.73;  q = Rz(0.075) * q;
       </div>
 
       <h3 id="work-010">010：三葉の螺旋シェル（<a href="works/010.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/010.html"><img src="assets/stills/010.webp" alt="010 三葉の螺旋シェル" loading="lazy" width="960" height="600"></a>
       <p>断面中心を正弦波で移動させ Z軸に <code>1.35 * q.z</code> 回転したのち、円筒極座標 (<i>a</i>, <i>r</i>) で3回対称のシェル半径 <code>r0 = 0.65 + 0.10*cos(3*a) + 0.067*sin(2.6*q.z)</code> を定義します。さらに <code>v = (2.20*a, 2.61*q.z, 10*(r - r0)) * k</code> を5段（<i>k</i> × 2.73）で折り返して切欠きを入れ、最終係数 0.73 で返します。</p>
 
       <h3 id="work-017">017：ねじれ再帰立方体（<a href="works/017.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/017.html"><img src="assets/stills/017.webp" alt="017 ねじれ再帰立方体" loading="lazy" width="960" height="600"></a>
       <p>外殻 <code>B(q, (1.19, 1.01, 2.28))</code> から6段の3倍スケール十字切欠き（各段 Y/Z に 0.09/0.075 rad 回転）を引く基礎場 <code>towers(s)</code> に、Z軸ねじれ <code>0.47*sin(1.8*p.z) + 0.12*p.z</code> と可変断面トンネルの差を適用します（最終係数 0.68）。</p>
 
       <h3 id="work-018">018：Mandelbox系（箱折り返し＋球反転）（<a href="works/018.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/018.html"><img src="assets/stills/018.webp" alt="018 Mandelbox系（箱折り返し＋球反転）" loading="lazy" width="960" height="600"></a>
       <p>Z軸 0.28 rad 回転とY方向うねりを加えた初期座標 <i>q</i> に対し、以下の12反復を行います。球反転時の除算下限（0.001）と倍率上限（4）が数値安定性に直結します。最後に外殻と通路・窓の差を取り 0.58 倍で返します。</p>
       <pre><code>// 12反復（z0 = q, dr = 1）
 z = 2 * clamp(z, -1, 1) - z;
@@ -143,9 +148,11 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
 // 距離推定: d = (length(z) - 1.35) / max(abs(dr), 1)</code></pre>
 
       <h3 id="work-019">019：段差地形と周期切欠き（<a href="works/019.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/019.html"><img src="assets/stills/019.webp" alt="019 段差地形と周期切欠き" loading="lazy" width="960" height="600"></a>
       <p><code>floor(4 * min(abs(x), 1.4))</code> で階段状の谷底 <code>mesa</code> を作り、谷の切欠きと合成した上で、6段のY軸回転（0.19<i>i</i> rad）・異方性スケール <code>(1.09, 1.72, 0.92)</code>・倍率 2.86 の周期構造を重畳します（最終係数 0.61）。</p>
 
       <h3 id="work-033">033：4次球面べき乗（角度変調・反射）（<a href="works/033.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/033.html"><img src="assets/stills/033.webp" alt="033 4次球面べき乗（角度変調・反射）" loading="lazy" width="960" height="600"></a>
       <p>Z極軸・最大18反復・bailout 4。4次球面べき乗の角度に非線形変調を入れ、X軸回転 0.39 rad の後に法線 <i>n</i> = (1,1,1)/√3 の平面で折り返します（<code>dr ← 4r³dr × 1.18 + 1</code>、未脱出時 −0.00022）。</p>
       <div class="math-display">
         <img alt="a=4\theta+0.60\sin(2\phi+0.3j)\sin\theta, b=4\phi+0.95\cos\theta\sin\theta" class="formula" loading="lazy" src="assets/math/formula-07-1.svg">
@@ -157,6 +164,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
       </div>
 
       <h3 id="work-035">035：四元数Julia集合（3D断面）（<a href="works/035.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/035.html"><img src="assets/stills/035.webp" alt="035 四元数Julia集合（3D断面）" loading="lazy" width="960" height="600"></a>
       <p>評価点 <i>p</i> の第4成分を <i>w</i> = 0.11 に固定し、定数 <i>c</i> を固定した四元数Julia反復を最大19回（bailout 5、未脱出時 −0.00016）行います。後述の OpenVDB 実体化比較（IoU評価）にもこの距離場を使用しています。</p>
       <div class="math-display">
         <img alt="z_0=(p_x,p_y,p_z,0.11), c=(-0.34,0.62,0.18,-0.29)" class="formula" loading="lazy" src="assets/math/formula-09-1.svg">
@@ -168,6 +176,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
       </div>
 
       <h3 id="work-043">043：5次球面べき乗（回転反射面）（<a href="works/043.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/043.html"><img src="assets/stills/043.webp" alt="043 5次球面べき乗（回転反射面）" loading="lazy" width="960" height="600"></a>
       <p>Z極軸・最大17反復・bailout 4。5次球面べき乗（<code>u = 5θ + 0.55 sin(2φ) sin θ, v = 5φ</code>）の後に、反復番号 <i>j</i> ごとに法線方向とオフセットが回転する平面反射を適用します（<code>dr ← 5r⁴dr × 1.28 + 1</code>、脱出係数 0.47）。</p>
       <div class="math-display">
         <img alt="n_j=\operatorname{normalize}(\cos(0.61j),0.64,\sin(0.61j)), h_j=q\cdot n_j-(0.04+0.015\cos j), q\leftarrow q-2\min(h_j,0)n_j" class="formula" loading="lazy" src="assets/math/formula-11-1.svg">
@@ -175,6 +184,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
       </div>
 
       <h3 id="work-052">052：5段周期曲面（時間変形つき）（<a href="works/052.html">動画・HIP</a>）</h3>
+      <a class="work-thumb" href="works/052.html"><img src="assets/stills/052.webp" alt="052 5段周期曲面（時間変形つき）" loading="lazy" width="960" height="600"></a>
       <p>周期関数 <i>F</i>(<i>u</i>, <i>v</i>, <i>w</i>) を5段（<i>j</i> = 0..4、スケール 2.23<sup><i>j</i></sup>）で再帰評価し、主稜線 <i>d</i><sub>0</sub> の近傍にのみ後段の細部を残します。親パラメータ <code>morph_weight</code> (<i>m</i>) と <code>morph_strength</code> (<i>A</i>) により、<i>j</i> ≥ <i>K</i> の後段のみ回転・オフセット・幅を時間変化させます。</p>
       <div class="math-display">
         <img alt="F(u,v,w)=\cos(2.42u)+\cos(2.42v)+\cos(2.42w)+0.48\sin(2.42(u-v+w))" class="formula" loading="lazy" src="assets/math/formula-12-1.svg">
@@ -315,16 +325,16 @@ Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE)
       <p>A01〜A08 は Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 <code>map(p)</code> を Fragment Shader（プレビュー動画：960×600 / 24fps / 72フレーム / 4サンプル、最大 290 ステップ・AO 8サンプル・影 65 ステップ・Phong風スペキュラ）と Compute Shader（長辺 176 サンプルの有限格子 → VDB SDF、207,300〜1,441,315 面）の両方に供給する構成で検証しました。Fold Radius を <i>F</i>、Iteration Scale を <i>S</i>、Twist を τ と表します。</p>
       <div class="tablebox">
         <table>
-          <thead><tr><th>ID / 手法</th><th>数式族</th><th>反復と距離推定の要点</th></tr></thead>
+          <thead><tr><th>画像</th><th>ID / 数式族</th><th>反復と距離推定の要点</th></tr></thead>
           <tbody>
-            <tr id="formula-A01"><td><a href="works/A01.html">A01</a></td><td>Mandelbox</td><td><code>z = 2*clamp(z,-F,F)-z</code>、<code>k = -1.85*S/clamp(z·z, 0.25, 1)</code>、回転後 <code>k*z + p</code>、<code>D = (|z|-3)/dr</code></td></tr>
-            <tr id="formula-A02"><td><a href="works/A02.html">A02</a></td><td>Inversion</td><td>2<i>F</i> 周期セル折り返し、<code>k = 1.32*S/max(z·z, 1e-5)</code>、回転、<code>D = 0.32*(|z.yz|-0.116)/dr - 0.00015</code></td></tr>
-            <tr id="formula-A03"><td><a href="works/A03.html">A03</a></td><td>Menger IFS</td><td>円環座標と16分割角度折り返し、絶対値・軸ソート、<code>z ← 3*S*z - (2,2,0)*F</code>、<code>D = 0.248*Box(z,1)/dr</code></td></tr>
-            <tr id="formula-A04"><td><a href="works/A04.html">A04</a></td><td>Kleinian系</td><td>異方性ボックス折り返し、<code>k = max(1.13*S/max(z·z, 1e-6), 1)</code>、回転、円筒・平面最小値</td></tr>
-            <tr id="formula-A05"><td><a href="works/A05.html">A05</a></td><td>Folded IFS</td><td>回転 → 絶対値・軸ソート → <code>z ← 2.51*S*z - (1.22, 0.74, 0.32)*F</code>、<code>D = Box(z,(1,0.54,0.32))/dr</code></td></tr>
-            <tr id="formula-A06"><td><a href="works/A06.html">A06</a></td><td>非対称 Power 7</td><td>緯度 <code>7*S*atan2(|z.xz|, z.y)</code>、経度 <code>7*atan2(z.x, z.z) + τ</code>、半径 <i>r</i><sup>7<i>S</i></sup>、<code>D = 0.5*r*log(r)/dr</code></td></tr>
-            <tr id="formula-A07"><td><a href="works/A07.html">A07</a></td><td>Box IFS</td><td>X/Z 2単位周期＋Y折り返し、<code>min(max(rim, -lip), deck)</code> から <code>pocket</code> 差し引き、2.48<i>S</i> 拡大・軸交換</td></tr>
-            <tr id="formula-A08"><td><a href="works/A08.html">A08</a></td><td>Radial IFS</td><td>12分割角度折り返し＋1.23間隔段差＋半径cos変調、<code>min(max(rim, -lip), deck)</code>、2.48<i>S</i> 拡大・Y/Z交換</td></tr>
+            <tr id="formula-A01"><td><a href="works/A01.html"><img class="table-thumb" src="assets/stills/A01.webp" alt="A01 Mandelbox" loading="lazy" width="128" height="80"></a></td><td><a href="works/A01.html">A01</a><br><span class="muted">Mandelbox</span></td><td><code>z = 2*clamp(z,-F,F)-z</code>、<code>k = -1.85*S/clamp(z·z, 0.25, 1)</code>、回転後 <code>k*z + p</code>、<code>D = (|z|-3)/dr</code></td></tr>
+            <tr id="formula-A02"><td><a href="works/A02.html"><img class="table-thumb" src="assets/stills/A02.webp" alt="A02 Inversion" loading="lazy" width="128" height="80"></a></td><td><a href="works/A02.html">A02</a><br><span class="muted">Inversion</span></td><td>2<i>F</i> 周期セル折り返し、<code>k = 1.32*S/max(z·z, 1e-5)</code>、回転、<code>D = 0.32*(|z.yz|-0.116)/dr - 0.00015</code></td></tr>
+            <tr id="formula-A03"><td><a href="works/A03.html"><img class="table-thumb" src="assets/stills/A03.webp" alt="A03 Menger IFS" loading="lazy" width="128" height="80"></a></td><td><a href="works/A03.html">A03</a><br><span class="muted">Menger IFS</span></td><td>円環座標と16分割角度折り返し、絶対値・軸ソート、<code>z ← 3*S*z - (2,2,0)*F</code>、<code>D = 0.248*Box(z,1)/dr</code></td></tr>
+            <tr id="formula-A04"><td><a href="works/A04.html"><img class="table-thumb" src="assets/stills/A04.webp" alt="A04 Kleinian系" loading="lazy" width="128" height="80"></a></td><td><a href="works/A04.html">A04</a><br><span class="muted">Kleinian系</span></td><td>異方性ボックス折り返し、<code>k = max(1.13*S/max(z·z, 1e-6), 1)</code>、回転、円筒・平面最小値</td></tr>
+            <tr id="formula-A05"><td><a href="works/A05.html"><img class="table-thumb" src="assets/stills/A05.webp" alt="A05 Folded IFS" loading="lazy" width="128" height="80"></a></td><td><a href="works/A05.html">A05</a><br><span class="muted">Folded IFS</span></td><td>回転 → 絶対値・軸ソート → <code>z ← 2.51*S*z - (1.22, 0.74, 0.32)*F</code>、<code>D = Box(z,(1,0.54,0.32))/dr</code></td></tr>
+            <tr id="formula-A06"><td><a href="works/A06.html"><img class="table-thumb" src="assets/stills/A06.webp" alt="A06 非対称 Power 7" loading="lazy" width="128" height="80"></a></td><td><a href="works/A06.html">A06</a><br><span class="muted">非対称 Power 7</span></td><td>緯度 <code>7*S*atan2(|z.xz|, z.y)</code>、経度 <code>7*atan2(z.x, z.z) + τ</code>、半径 <i>r</i><sup>7<i>S</i></sup>、<code>D = 0.5*r*log(r)/dr</code></td></tr>
+            <tr id="formula-A07"><td><a href="works/A07.html"><img class="table-thumb" src="assets/stills/A07.webp" alt="A07 Box IFS" loading="lazy" width="128" height="80"></a></td><td><a href="works/A07.html">A07</a><br><span class="muted">Box IFS</span></td><td>X/Z 2単位周期＋Y折り返し、<code>min(max(rim, -lip), deck)</code> から <code>pocket</code> 差し引き、2.48<i>S</i> 拡大・軸交換</td></tr>
+            <tr id="formula-A08"><td><a href="works/A08.html"><img class="table-thumb" src="assets/stills/A08.webp" alt="A08 Radial IFS" loading="lazy" width="128" height="80"></a></td><td><a href="works/A08.html">A08</a><br><span class="muted">Radial IFS</span></td><td>12分割角度折り返し＋1.23間隔段差＋半径cos変調、<code>min(max(rim, -lip), deck)</code>、2.48<i>S</i> 拡大・Y/Z交換</td></tr>
           </tbody>
         </table>
       </div>
