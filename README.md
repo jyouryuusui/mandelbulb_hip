@@ -25,5 +25,4 @@ hython render_frame.py <scene.hip> test01.png --frame 1 --preview
 ## 検証環境
 
 - Windows / Houdini 22.0.466 Indie（別OS・別バージョン・Apprenticeでの動作は未確認です）
-- 配布ZIPとHIPのSHA-256は [downloads/manifest.json](downloads/manifest.json) に記録しています。
 - 静的HTMLで構成しているため、手元で確認する場合はフォルダ構造を保ったまま `index.html` を開いてください。
