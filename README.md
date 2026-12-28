@@ -17,7 +17,9 @@ Houdini 22（Windows）を使い、Attribute Wrangle（CVEX）による画素ご
 
 ## HIP の使い方
 
-GLSL の描画には Windows 版 Python 3.12 と OpenGL 4.3 が必要です。VDB の3シーンは追加設定なしで開けます。いずれも ZIP 内の README.txt に再生成手順があります。
+配布するシーンはすべて Houdini Indie 形式（`.hiplc`）です。
+
+GLSL の描画には Windows 版 Python 3.12 と OpenGL 4.3 が必要です。VDB の3シーンは追加設定なしで開けます。ZIP 内の README.txt に、GLSL はセットアップと再生成、VDB はパラメータの変更と書き出しの手順があります。
 
 ### CVEX 作例10点
 
@@ -25,8 +27,10 @@ GLSL の描画には Windows 版 Python 3.12 と OpenGL 4.3 が必要です。VD
 2. Houdini で HIP を開き、`/obj/SHADER_CITY`（解像度・カメラパラメータ）と内部の `RAYMARCH_FRACTAL`（VEX距離関数）を確認します。
 3. 同梱の `render_frame.py` を Houdini Command Line Tools から実行すると PNG を書き出せます（`--preview` で 320×200 出力）。
 
+002 を展開した場合の例です。他の作例ではファイル名を同梱の `.hiplc` に置き換えてください。
+
 ```powershell
-hython render_frame.py <scene.hip> test01.png --frame 1 --preview
+hython render_frame.py 002_B_enclosed_960_v1.hiplc test01.png --frame 1 --preview
 ```
 
 ## 検証環境

@@ -22,7 +22,7 @@ Houdini の Volume Wrangle は Native Volume にも OpenVDB にも共通で動�
 
 ## 2. 標準 Power 8 Mandelbulb の数式とVEX
 
-2次元のマンデルブロ集合（$z_{n+1} = z_n^2 + c$）は、極座標で見ると半径の二乗と偏角の2倍に対応します。3次元版のMandelbulbは、球面座標の2角度を $p$ 倍、半径を $p$ 乗する写像として構成します。基準HIP `01_Power8.hip` はY軸を極軸として次式を採用しています。
+2次元のマンデルブロ集合（$z_{n+1} = z_n^2 + c$）は、極座標で見ると半径の二乗と偏角の2倍に対応します。3次元版のMandelbulbは、球面座標の2角度を $p$ 倍、半径を $p$ 乗する写像として構成します。基準HIP `01_Power8.hiplc` はY軸を極軸として次式を採用しています。
 
 ```math
 r=\|z\|,\quad \theta=\arccos(z_y/r),\quad \phi=\operatorname{atan2}(z_z,z_x)
@@ -177,7 +177,7 @@ Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 `map(p
 
 | 計測対象 | 条件 | 所要時間 |
 | --- | --- | --- |
-| Power 8 入門 HIP | 960×600 / 1フレーム / CVEX | 3.201 秒 |
+| Power 8 入門 HIP | 960×600 / 1フレーム / CVEX | 2.274 秒 |
 | CVEX 10作 静止画 | 1152×720 / 1フレーム / CVEX cook | 28.27 〜 242.04 秒 |
 | CVEX 10作 動画（72F） | 960×600 / 24fps | 400.34 〜 5,685.18 秒 |
 | 052 0.25倍変形＋8 AOV（72F） | 960×600 / 576 EXR 書出込み | 1,695.96 秒 |
@@ -186,7 +186,7 @@ Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 `map(p
 | 035 同 OpenVDB メッシュ Karma描画 | 640×400 / Karma CPU 32 spp | 37.74 秒 |
 
 - 検証環境は Windows / Houdini 22.0.466 Indie のみです。別OS・別バージョン・Apprenticeでの動作は未確認です。
-- CVEX の配布HIP 10点は別フォルダ展開後に 96×60・スレッド上限2で第1フレームの再描画を確認しています（計 46.115 秒）。
+- CVEX の配布HIP 10点は別フォルダ展開後に 96×60・スレッド上限2で第1フレームの再描画を確認しています（計 45.874 秒）。
 
 ### 参考文献
 - [Daniel White: The Mandelbulb](https://www.skytopia.com/project/fractal/mandelbulb)

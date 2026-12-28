@@ -674,7 +674,7 @@
     }
   ],
   "download_count": 10,
-  "download_bytes": 310905,
+  "download_bytes": 310929,
   "power8_zip": "Mandelbulb_Power8_reader_sample.zip",
   "environment_packages": {
     "GLSL": {
@@ -689,16 +689,18 @@
         "A06",
         "A07",
         "A08"
-      ]
+      ],
+      "sha256": "64d97fad75914c246ab1e17cc549c3755ad31c6dd682c3021059d7acf935947e"
     },
     "VDB": {
       "file": "VDB_Houdini.zip",
-      "bytes": 34600,
+      "bytes": 35570,
       "examples": [
         "V01",
         "V02",
         "V03"
-      ]
+      ],
+      "sha256": "548580267f314767d376a008b6e7f1aafe672e82921e948b7f4d7fdd7145de5b"
     }
   }
 }

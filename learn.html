@@ -58,7 +58,7 @@
 
         <div class="knobs">
           <div class="knobhead">
-            <span>01_Power8.hip（640×400）</span>
+            <span>01_Power8.hiplc（640×400）</span>
             <button type="button" id="surprise">ランダム</button>
           </div>
           <fieldset id="zoom">
@@ -97,14 +97,14 @@
           </div>
         </div>
       </div>
-      <p class="fine">すべて配布HIP（<code>01_Power8.hip</code>）からHoudiniで事前出力した72枚（640×400）です。選択した設定に合わせて下のパラメータとVEXコードが更新されます。</p>
+      <p class="fine">すべて配布HIP（<code>01_Power8.hiplc</code>）からHoudiniで事前出力した72枚（640×400）です。選択した設定に合わせて下のパラメータとVEXコードが更新されます。</p>
       <noscript><p class="notice">インタラクティブ比較にはJavaScriptが必要です。以下のコードは初期設定（Power 8 / 40°）のものです。</p></noscript>
     </section>
 
     <section class="lab-section" id="start">
       <h2>2. 選んだ設定を HIP に適用する</h2>
       <div class="lab-prose">
-        <p><a class="text-link" href="downloads/Mandelbulb_Power8_reader_sample.zip" download>Power 8 入門ZIP</a> を展開し、<code>01_Power8.hip</code> の作業用コピーを開きます。<code>/obj/SHADER_CITY</code> ノードのパラメータを以下の値に設定します（確認用なら 320×200 が軽量です）。</p>
+        <p><a class="text-link" href="downloads/Mandelbulb_Power8_reader_sample.zip" download>Power 8 入門ZIP</a> を展開し、<code>01_Power8.hiplc</code> の作業用コピーを開きます。<code>/obj/SHADER_CITY</code> ノードのパラメータを以下の値に設定します（確認用なら 320×200 が軽量です）。</p>
         <div class="settings-grid">
           <div><span>Preview Width / Height</span><b>640 / 400</b></div>
           <div><span>Vertical FOV</span><b id="readFov">40°</b></div>
@@ -376,7 +376,7 @@ z=pow(r,8)*set(sin(a)*cos(b),cos(a),sin(a)*sin(b))+p;</code></pre>
     <section class="lab-section" id="prune">
       <h2>5. 反復上限とバウンディング球による計算時間の実測</h2>
       <div class="lab-prose">
-        <p><code>01_Power8.hip</code>（320×200 / 画角40°）を使い、①距離関数の反復上限 <code>j &lt; N</code> の変更と、②原点中心のバウンディング球による早期スキップの2種類について、描画時間と画素差を計測しました。</p>
+        <p><code>01_Power8.hiplc</code>（320×200 / 画角40°）を使い、①距離関数の反復上限 <code>j &lt; N</code> の変更と、②原点中心のバウンディング球による早期スキップの2種類について、描画時間と画素差を計測しました。</p>
       </div>
 
       <h3>反復上限（13 / 8 / 5 / 3回）の比較</h3>

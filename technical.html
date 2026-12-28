@@ -59,9 +59,9 @@
       <h2 id="sec-2">2. 標準 Power 8 Mandelbulb の数式とVEX</h2>
       <figure>
         <img src="assets/technical/01_power8.webp" alt="標準 Power 8 Mandelbulb の出力例" loading="lazy">
-        <figcaption><code>01_Power8.hip</code> の出力例（<a href="downloads/Mandelbulb_Power8_reader_sample.zip" download>入門ZIP</a> に同梱。960×600再描画 3.201秒）。</figcaption>
+        <figcaption><code>01_Power8.hiplc</code> の出力例（<a href="downloads/Mandelbulb_Power8_reader_sample.zip" download>入門ZIP</a> に同梱。960×600再描画 3.201秒）。</figcaption>
       </figure>
-      <p>2次元のマンデルブロ集合（<i>z</i><sub><i>n</i>+1</sub> = <i>z</i><sub><i>n</i></sub><sup>2</sup> + <i>c</i>）は、極座標で見ると半径の二乗と偏角の2倍に対応します。3次元版のMandelbulbは、球面座標の2角度を <i>p</i> 倍、半径を <i>p</i> 乗する写像として構成します。基準HIP <code>01_Power8.hip</code> はY軸を極軸として次式を採用しています。</p>
+      <p>2次元のマンデルブロ集合（<i>z</i><sub><i>n</i>+1</sub> = <i>z</i><sub><i>n</i></sub><sup>2</sup> + <i>c</i>）は、極座標で見ると半径の二乗と偏角の2倍に対応します。3次元版のMandelbulbは、球面座標の2角度を <i>p</i> 倍、半径を <i>p</i> 乗する写像として構成します。基準HIP <code>01_Power8.hiplc</code> はY軸を極軸として次式を採用しています。</p>
 
       <div class="math-display">
         <img alt="r=\|z\|,\quad \theta=\arccos(z_y/r),\quad \phi=\operatorname{atan2}(z_z,z_x)" class="formula" loading="lazy" src="assets/math/formula-01-1.svg">
@@ -345,7 +345,7 @@ Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE)
         <table>
           <thead><tr><th>計測対象</th><th>条件</th><th class="num">所要時間</th></tr></thead>
           <tbody>
-            <tr><td>Power 8 入門 HIP</td><td>960×600 / 1フレーム / CVEX</td><td class="num">3.201 秒</td></tr>
+            <tr><td>Power 8 入門 HIP</td><td>960×600 / 1フレーム / CVEX</td><td class="num">2.274 秒</td></tr>
             <tr><td>CVEX 10作 静止画</td><td>1152×720 / 1フレーム / CVEX cook</td><td class="num">28.27 〜 242.04 秒</td></tr>
             <tr><td>CVEX 10作 動画（72F）</td><td>960×600 / 24fps（<a href="measurement.html">全件一覧</a>）</td><td class="num">400.34 〜 5,685.18 秒</td></tr>
             <tr><td>052 0.25倍変形＋8 AOV（72F）</td><td>960×600 / 576 EXR 書出込み</td><td class="num">1,695.96 秒</td></tr>
@@ -359,7 +359,7 @@ Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE)
       <h3 id="sec-33">再現性と制約</h3>
       <ul>
         <li>検証環境は Windows / Houdini 22.0.466 Indie のみです。別OS・別バージョン・Apprenticeライセンスでの動作は未確認です。</li>
-        <li>CVEX の配布HIPは10点すべてを別フォルダに展開し、96×60解像度・スレッド上限2で第1フレームが再描画できること（計 46.115 秒）を確認済みです（詳細は <a href="downloads.html">HIP配布</a>）。</li>
+        <li>CVEX の配布HIPは10点すべてを別フォルダに展開し、96×60解像度・スレッド上限2で第1フレームが再描画できること（計 45.874 秒）を確認済みです（詳細は <a href="downloads.html">HIP配布</a>）。</li>
         <li>反復上限やバウンディング球による枝刈りの条件統制ベンチマークは <a href="learn.html#prune">パラメータ検証</a> に掲載しています。</li>
       </ul>
 

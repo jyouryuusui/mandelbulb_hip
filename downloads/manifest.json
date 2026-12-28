@@ -5,10 +5,10 @@
     {
       "id": "002",
       "zip": "002_Mandelbulb_Houdini.zip",
-      "hip": "002_B_enclosed_960_v1.hip",
-      "size_bytes": 26784,
-      "sha256": "f76444533fcfd106707b06012fdb511a811742847fb99515c397f1645ab8439a",
-      "hip_sha256": "394f6af34861e10cb2d0eeca82f2d1bb373992ed986165a93636f71b27d9a971",
+      "hip": "002_B_enclosed_960_v1.hiplc",
+      "size_bytes": 26790,
+      "sha256": "c1d3ed73ca912c666965aa19b8d97fb4b092d09ebb0901020efe78e385f8a1aa",
+      "hip_sha256": "5b8ccf58b75264a7314a15ecae9bc1c72e83f66dff710595bb908c104726c936",
       "ray_snippet_sha256": "72dbba06c8ab0154c5eb71b7b2e85cb40c14588b7d3bb331401b8f9af6f22209",
       "resolution": [
         960,
@@ -20,7 +20,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 4.073,
+        "seconds": 3.677,
         "png_sha256": "b7257ddcd8ff14349191a85602017fa666fa1886cc3501a14d25d294c83045be",
         "passed": true
       }
@@ -28,10 +28,10 @@
     {
       "id": "009",
       "zip": "009_Mandelbulb_Houdini.zip",
-      "hip": "009_B_enclosed_960_v1.hip",
-      "size_bytes": 33995,
-      "sha256": "4f305942106f719f87260f13c659e34920056fd01a375423280f259a691af12b",
-      "hip_sha256": "e4cf7c630c21c99198fe164cc293747b46d35d483bf9ad3b32f91b485d3c7416",
+      "hip": "009_B_enclosed_960_v1.hiplc",
+      "size_bytes": 33997,
+      "sha256": "8fa1c77adf0cfc2f9fed29aca6ae7e1218fb58f8cfc15a9ceb6c17c1382a79a9",
+      "hip_sha256": "e16422ae7a0716f68f08456197ef8303e103a3119bfc0de9a81687253929a282",
       "ray_snippet_sha256": "bd47d62a18e6d69bf08ec70ca9ee6f717ccf592b0c8c3506269edb2e4d1eb0be",
       "resolution": [
         960,
@@ -43,7 +43,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 3.402,
+        "seconds": 3.454,
         "png_sha256": "565800e41b335acef68d21067931d1e3fba13cfac0429e86b2d3163aeef7cb2e",
         "passed": true
       }
@@ -51,10 +51,10 @@
     {
       "id": "010",
       "zip": "010_Mandelbulb_Houdini.zip",
-      "hip": "010_B_enclosed_960_v1.hip",
-      "size_bytes": 25210,
-      "sha256": "4a7ce1592bbc44409bb24ecc3c963818101a7127938267ebc81d166d476395dd",
-      "hip_sha256": "609cc4f0004560011109d99cef490be10212b792f4484949da3e13b19ac9db85",
+      "hip": "010_B_enclosed_960_v1.hiplc",
+      "size_bytes": 25212,
+      "sha256": "12af79c49a4e16263eea6bb3f951497c871fb868e22a3f63a880c24e2160af6b",
+      "hip_sha256": "ad241d7d4da6eb45321617d5d888dc62e8c9e439ca7f8f07fca6a7c9467857d6",
       "ray_snippet_sha256": "65ee2a6341513260b556c3090114380cf87e682c8f93bd7a4374ec3e29178858",
       "resolution": [
         960,
@@ -66,7 +66,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 3.13,
+        "seconds": 3.121,
         "png_sha256": "95e47e1e6da21a0b98e2993c229b63a83985e3cd39ed12f6212119e7b8be7e52",
         "passed": true
       }
@@ -74,10 +74,10 @@
     {
       "id": "017",
       "zip": "017_Mandelbulb_Houdini.zip",
-      "hip": "017_B_enclosed_960_v2.hip",
-      "size_bytes": 34641,
-      "sha256": "983ddb866d3c76830ae1f10a86fd8ab2759873e0a319a2734d4c0f0953869818",
-      "hip_sha256": "e833536f7cba0e4e43ea894d3b6a10c60006da0b18f31e8c627d86c384d1a144",
+      "hip": "017_B_enclosed_960_v2.hiplc",
+      "size_bytes": 34643,
+      "sha256": "5efcc98abdb9e876d60cd863b15491eadf50372c77f923cb4f4ad97ea9c07233",
+      "hip_sha256": "d0e38dd18406f1e1e2c177c65e93a03c2e71e89eba1c302e7beda51a9c565a77",
       "ray_snippet_sha256": "fffa89ed4e93a0352b714bbd19d5eec2421165df806b42726f2e10dff8c767d4",
       "resolution": [
         960,
@@ -89,7 +89,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 4.632,
+        "seconds": 4.573,
         "png_sha256": "2fc2c09c6cddec8c1a451169b668bee68a5b76e55af2106970fe42cd917d4cf6",
         "passed": true
       }
@@ -97,10 +97,10 @@
     {
       "id": "018",
       "zip": "018_Mandelbulb_Houdini.zip",
-      "hip": "018_B_enclosed_960_v1.hip",
+      "hip": "018_B_enclosed_960_v1.hiplc",
       "size_bytes": 25862,
-      "sha256": "3a20c39b8dde04a1fa93025527a4795d56c5d2db58653035de754126fd31aa24",
-      "hip_sha256": "b181b3d158e6c2b145727429b421bcdd8af0705992901d4d830b4a54671d36a5",
+      "sha256": "81b2090d8207d40138b0680510a025c7b5ec03b229fdcaf79f1adc71a4064b69",
+      "hip_sha256": "7142fe310b028dda32a490ee1acfb6f817434805b956c3b87e9c38e3400e4561",
       "ray_snippet_sha256": "b2ed3f0d415b50151547109ab3b1ca1aa9b13a1b0b20eb8d329959605de24910",
       "resolution": [
         960,
@@ -112,7 +112,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 2.784,
+        "seconds": 2.833,
         "png_sha256": "1edabb396ccd763448fb6ab2420885a179d86ec3aeffa3ece999f33da2996b3b",
         "passed": true
       }
@@ -120,10 +120,10 @@
     {
       "id": "019",
       "zip": "019_Mandelbulb_Houdini.zip",
-      "hip": "019_B_enclosed_960_v2.hip",
+      "hip": "019_B_enclosed_960_v2.hiplc",
       "size_bytes": 34565,
-      "sha256": "d8d85e06597148d479436bcf911569235c27024aae70c149cf7c0b96b932f031",
-      "hip_sha256": "8e7c120721c2d2925449fe65698778810095a47308fc445ea9599c5ed625fea4",
+      "sha256": "eb71fd2e096f745e6ee29a7b137541e9fb395e969ea97177c3d824c138ddcdef",
+      "hip_sha256": "90b0d257a55d9215e176ff4fc81cf1b9e1446bdcbe4031da41e66ae1c21e1aea",
       "ray_snippet_sha256": "b3060a1ad095843d048acc151268df74ae739c24717fd74d87f689ddf12e1ba2",
       "resolution": [
         960,
@@ -135,7 +135,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 3.889,
+        "seconds": 3.943,
         "png_sha256": "1d1ceaf265b214bce18811d24854a2522b089db9de68e70d50e41b35c83c9056",
         "passed": true
       }
@@ -143,10 +143,10 @@
     {
       "id": "033",
       "zip": "033_Mandelbulb_Houdini.zip",
-      "hip": "033_B_enclosed_960_v2.hip",
-      "size_bytes": 25726,
-      "sha256": "4b0c8f77a546da84bad8e4f472fe62b0e2e59f42f7dc712f54a778adfc135913",
-      "hip_sha256": "f5bd57f959f83f4326becdfe8efebba13c66a34216f515b5a2737001536a3ab1",
+      "hip": "033_B_enclosed_960_v2.hiplc",
+      "size_bytes": 25731,
+      "sha256": "232f0a36e5ff9cb024088b3163983397c8e41772e59e1ebb8b8345c29abf6a51",
+      "hip_sha256": "c505d294046c89fb7617e7cde0a20008f4b0c0e7251b4c5aafd2b18fd00f6b31",
       "ray_snippet_sha256": "4683dbc741e372daae8243a257bafe18d1fd37a696b49cce2a07c66a63b6edc5",
       "resolution": [
         960,
@@ -158,7 +158,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 6.744,
+        "seconds": 6.831,
         "png_sha256": "f000ff2c61bfc4e5efa44b297e0d5649072f95527898fc288f369cb74702515d",
         "passed": true
       }
@@ -166,10 +166,10 @@
     {
       "id": "035",
       "zip": "035_Mandelbulb_Houdini.zip",
-      "hip": "035_B_enclosed_960_v2.hip",
-      "size_bytes": 33553,
-      "sha256": "cd04ebcb6161adb2a0f8ed790e4dd502e2542a64f93309ab974854e9958bfb9d",
-      "hip_sha256": "038dd02c9b50d2dd56adb70cc2374d0fa449467717e72f73bfe28d2d751471fd",
+      "hip": "035_B_enclosed_960_v2.hiplc",
+      "size_bytes": 33555,
+      "sha256": "c6e416687294f8b49fccc25c6c080293dbad4c0b2e3fc4fb4db3ddaea6d7a858",
+      "hip_sha256": "1f573b97d0381c45844d6b0f41e7c9a0591b603cdaffade61a25ac5ea0ecce44",
       "ray_snippet_sha256": "0d48a4ff272f24e2bd1e660215cf8a0b7ff320d20b9a5120cdc23b330f404a04",
       "resolution": [
         960,
@@ -181,7 +181,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 3.313,
+        "seconds": 3.286,
         "png_sha256": "4f4eb952fd7053a0fb65cadfa7b9d19990cd6de0105250e819367fa722022492",
         "passed": true
       }
@@ -189,10 +189,10 @@
     {
       "id": "043",
       "zip": "043_Mandelbulb_Houdini.zip",
-      "hip": "043_B_enclosed_960_v2.hip",
-      "size_bytes": 34143,
-      "sha256": "d978dbc9134ef86da215dc8c97afc930b8d71b816098f10178af985bdcf51014",
-      "hip_sha256": "7695bec56622a7ac8d20e4159c00ed0c3736c2a46e17c85251c3fc375f0879c6",
+      "hip": "043_B_enclosed_960_v2.hiplc",
+      "size_bytes": 34146,
+      "sha256": "e5d14ba779f97bfbd517d93c3c98584de6c2a670c3f310012234183f88f9adc0",
+      "hip_sha256": "c58fb0266894378fabd04b6e71ea9a566eb38855ce51d8ceb8734e01709127a3",
       "ray_snippet_sha256": "d686a6632e54b603a2451e065e6c7539f07565b4c8164b89e2e36a434918292d",
       "resolution": [
         960,
@@ -204,7 +204,7 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 10.286,
+        "seconds": 10.296,
         "png_sha256": "593e1cc17a5ab53796d35e098a39e09f43dc9afec53510be0da2c50caa87d872",
         "passed": true
       }
@@ -212,10 +212,10 @@
     {
       "id": "052",
       "zip": "052_Mandelbulb_Houdini.zip",
-      "hip": "052_quarter_speed.hip",
-      "size_bytes": 36426,
-      "sha256": "17e2363a941c1bb650d014eeba84cd98e7f4699ed531800451baf923a7e9fe94",
-      "hip_sha256": "475939d6ef399563eec8a5947567eed483de4cf72781978584873b2161f8914a",
+      "hip": "052_quarter_speed.hiplc",
+      "size_bytes": 36428,
+      "sha256": "617eed9abdb4ba6b52c26034496111c237431f17be88d7a1feba970321567b42",
+      "hip_sha256": "dac11edcb1a89e6a33e921ca40235e119f9610b66caa105c8d17b3f7f98cf3ab",
       "ray_snippet_sha256": "9aa9d733fde00f8b9631d7477d4e05ed381a9de70affea4e4e9e7d617022a4ac",
       "resolution": [
         960,
@@ -227,19 +227,19 @@
         "frame": 1,
         "width": 96,
         "height": 60,
-        "seconds": 3.747,
+        "seconds": 3.759,
         "png_sha256": "9765555c70fe54bcf1dda693614668a1a10245ea871e5065e30c2d8976114206",
         "passed": true
       }
     }
   ],
-  "total_zip_bytes": 310905,
+  "total_zip_bytes": 310929,
   "power8": {
     "zip": "Mandelbulb_Power8_reader_sample.zip",
-    "sha256": "5c2a355fd5c0ffdafc1b5653341bf93c4d17d94d552d0ea233242969182dc60a",
-    "size_bytes": 326192,
-    "hip": "01_Power8.hip",
-    "hip_sha256": "c9653fc21767d0d9ae64a27cb1984f61c2dd2942240021794775057b6df74e4f",
+    "sha256": "602cbfc955e1488bdeb33ef59822be8245f84277ac9fa2a3ed6ad10da1fa17d7",
+    "size_bytes": 326205,
+    "hip": "01_Power8.hiplc",
+    "hip_sha256": "33304eb32db09e2d32713c247bbedf3343adeb99b219df326bd2ede386971772",
     "reference_png_sha256": "d7ecce04697de8258f6ac596c5a79cc86f0b0675c40a86fabde62263cad899f8",
     "exact_png_match": true
   },
@@ -256,16 +256,19 @@
         "A06",
         "A07",
         "A08"
-      ]
+      ],
+      "sha256": "64d97fad75914c246ab1e17cc549c3755ad31c6dd682c3021059d7acf935947e"
     },
     "VDB": {
       "file": "VDB_Houdini.zip",
-      "bytes": 34600,
+      "bytes": 35570,
       "examples": [
         "V01",
         "V02",
         "V03"
-      ]
+      ],
+      "sha256": "548580267f314767d376a008b6e7f1aafe672e82921e948b7f4d7fdd7145de5b"
     }
-  }
+  },
+  "test_elapsed_seconds": 45.874
 }
