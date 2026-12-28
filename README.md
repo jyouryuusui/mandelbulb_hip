@@ -4,6 +4,8 @@
 
 HoudiniのCVEXで描いた10作品と、GLSLで描いた8作品を、静止画と3秒の動画で紹介しています。初めて試す方は、ノードの構成と参考画像を見比べられる [Power 8 入門サンプル](https://jyouryuusui.github.io/mandelbulb_hip/downloads/Mandelbulb_Power8_reader_sample.zip) から始められます。
 
+[体験記事を読む](https://jyouryuusui.github.io/mandelbulb_hip/learn.html)　画角・視点・次数の72通りの描画例と、全10作品の変更箇所を確認できます。平面上の点を選んで反復を追う実験や、AIに変更案を依頼するための入力欄もあります。
+
 ## HIPの開き方
 
 1. [配布ページ](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html) から作品ごとのZIPを保存し、展開してください。

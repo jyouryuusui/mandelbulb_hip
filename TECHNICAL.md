@@ -2,7 +2,22 @@
 
 **技術資料｜2026-12-28｜Houdini 22.0.466 Indie / Windows**
 
-本資料は、掲載作品で使用した距離関数と実装を、作品ごとの差が再現できる粒度で解説するためのものです。一般に「マンデルブロ3D」と呼ばれる表現全体を扱いますが、標準Mandelbulb（球面座標のべき乗）、Julia型、Mandelbox系の折り畳み、周期曲面、IFS型は数学的には別の族です。作品名から数式の同一性を誤認しないよう分類しました。掲載用の作品選定とは別に、技術試作や不採用案の結果も検証資料として扱います。
+[入門HIPを使った体験記事](https://jyouryuusui.github.io/mandelbulb_hip/learn.html) では、カメラや数式を変えた例と変更手順を紹介しています。絵を見ながら試した後で、ここにある式と照らし合わせてみてください。
+
+## 作品別の最初の一手
+
+作業用コピーを開き、元の画角のまま変更前後を比較します。052は第72フレームで親ノードのパラメータを調整し、ほかの作品は第1フレームで `/obj/SHADER_CITY/RAYMARCH_FRACTAL` 内の1行を変更します。
+
+- [002　縦穴を横切る壁の向きを変える](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=002#recipes)　0.21 → −0.35
+- [009　薄い膜から、奥の光を探す](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=009#recipes)　0.46 → 0.24
+- [010　らせんを逆向きに巻く](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=010#recipes)　1.35 → −0.8
+- [017　ねじれをほどき、通路の奥を見せる](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=017#recipes)　0.47 → 0.08
+- [018　小さな回転を12回重ねる](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=018#recipes)　0.065 → 0.16
+- [019　谷底をなだらかにする](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=019#recipes)　0.22 → 0.03
+- [033　赤い塊のひだをほどく](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=033#recipes)　0.39 → 0.09
+- [035　四次元の形を、違う位置で切る](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=035#recipes)　0.11 → 0.32
+- [043　5乗の世界を6乗にする](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=043#recipes)　5 → 6
+- [052　時間による変形だけを止める](https://jyouryuusui.github.io/mandelbulb_hip/learn.html?work=052#recipes)　1 → 0
 
 ## まず結論：Houdiniで何をするのか
 

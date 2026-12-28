@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひとつ変えると、景色が変わる。Houdiniで遊ぶフラクタル | Mandelbulb HIP</title>
+<meta name="description" content="配布HIPと同じ数を変えて、72枚のマンデルバルブと10作品の描画例を見比べる体験記事。複素数の地図、変数の設計、反復の実測、AIへの指示まで。">
+<meta property="og:title" content="ひとつ変えると、景色が変わる。Houdiniで遊ぶフラクタル">
+<meta property="og:image" content="https://jyouryuusui.github.io/mandelbulb_hip/assets/learn/p8-c2-f24.webp">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/learn/learn.css"></head>
+<body class="study"><header><nav><a class="brand" href="index.html">MANDELBULB / HOUDINI</a><a class="nav" href="index.html">作品</a><a class="nav" href="learn.html" aria-current="page">体験記事</a><a class="nav" href="archive.html">試行アーカイブ</a><a class="nav" href="technical.html">技術解説</a><a class="nav" href="downloads.html">HIP配布</a><a class="nav" href="measurement.html">計測・再現性</a></nav></header><main class="learn">
+<header class="intro">
+  <div class="eyebrow"><span></span> HOUDINI　/　FRACTAL STUDIES</div>
+  <h1>ひとつ変えると、<br class="narrow">景色が変わる。</h1>
+  <p>小さな突起の中に、もっと小さな突起があるとしたら？　まずは画角を <b>40° から 14°</b> に。気に入った景色は、手元の Houdini でも作れます。</p>
+</header>
+<section class="viewer" id="try" aria-label="マンデルバルブの比較">
+ <div class="stage">
+  <div class="plate" id="plate">
+    <img width="640" height="400" id="bulb" fetchpriority="high" src="assets/learn/p8-c0-f40.webp" alt="8乗のマンデルバルブを斜めから見た全体像">
+    <img width="640" height="400" id="pinned" hidden src="assets/learn/p8-c0-f40.webp" alt="比較用に固定した画像">
+    <div class="splitline" hidden></div>
+    <span class="plate-tag" id="plateLabel">P8　/　40°</span>
+    <span class="plate-tag a" hidden id="leftLabel">A</span>
+  </div>
+  <div class="bar" id="wipe" hidden><label for="divider">A</label><input type="range" id="divider" aria-label="左右の比較位置" min="0" max="100" value="50"><span>B</span></div>
+  <div class="stageTools"><button id="pin" aria-pressed="false">今の絵を比較用に固定</button><button id="restore">初期値に戻す</button><a id="fullImage" target="_blank" rel="noopener" href="assets/learn/p8-c0-f40.webp">画像を開く ↗</a></div>
+ </div>
+ <div class="knobs">
+   <div class="knobhead"><span>01_Power8.hip</span><button id="surprise">別の組み合わせ</button></div>
+   <fieldset id="zoom"><legend>画角 <small>Vertical FOV</small></legend><div class="options">
+   <button data-value="40" aria-pressed="true">40°</button><button data-value="24" aria-pressed="false">24°</button><button data-value="14" aria-pressed="false">14°</button></div></fieldset>
+   <fieldset id="angle"><legend>視点 <small>Camera Position</small></legend><div class="options">
+   <button data-value="0" aria-pressed="true">斜め</button><button data-value="1" aria-pressed="false">正面</button><button data-value="2" aria-pressed="false">真上付近</button></div></fieldset>
+   <fieldset id="degree"><legend>何乗する？ <small>VEX 内の数値</small></legend><div class="options powers"><button data-value="3" aria-pressed="false">3</button><button data-value="4" aria-pressed="false">4</button><button data-value="5" aria-pressed="false">5</button><button data-value="6" aria-pressed="false">6</button><button data-value="7" aria-pressed="false">7</button><button data-value="8" aria-pressed="true">8</button><button data-value="9" aria-pressed="false">9</button><button data-value="10" aria-pressed="false">10</button></div></fieldset>
+   <p id="hint" role="status"></p>
+   <div class="under"><a class="action" href="#start">この絵を HIP で作る ↓</a><button id="share" class="line">設定のURLをコピー</button></div>
+ </div>
+</section>
+<p class="fine">配布 HIP を使って Houdini で描いた72枚を切り替えます。各640 × 400 px。選んだ値に合わせて下の手順とコードが変わります。</p>
+<noscript><p>比較と数値計算には JavaScript が必要です。以下の手順は、配布時の8乗の設定で読めます。</p></noscript>
+<div class="path"><a href="#start">01　HIP を開く</a><a href="#orbit">02　数学で遊ぶ</a><a href="#recipes">03　10作品を改造</a><a href="#design">04　変数を設計</a><a href="#prune">05　計算を絞る</a><a href="#ai">06　AI に頼む</a></div>
+<section class="chapter" id="start">
+<div class="n">01　/　最初の一枚</div>
+<h2>HIP を開いたら、どこを触る？</h2>
+<p>小さな突起が集まった立体を「マンデルバルブ」と呼びます。HIP は Houdini のシーンを保存したファイルです。まずはこの立体を撮るカメラを動かしましょう。画角を狭めると中心が大きく写ります。視点を動かすと、手前の突起に隠れていた場所が見えます。</p>
+<div class="under"><a class="action" href="downloads/Mandelbulb_Power8_reader_sample.zip" download>入門 HIP と参考画像を保存 ↓</a><a href="#recipes">作品別 HIP を試したい方へ →</a></div>
+<ol class="steps">
+<li><h3>展開して、別名で保存する</h3><p>ZIP を展開し、<code>01_Power8.hip</code> を Houdini で開きます。最初に <b>File → Save As</b> で作業用コピーを作ります。元の HIP と参考 PNG は、迷ったときの比較用に残しておきます。</p></li>
+<li><h3>ネットワークで SHADER_CITY を選ぶ</h3>
+<div class="nodepath"><span>/obj</span><i>›</i><strong>SHADER_CITY</strong><i>›</i><span>RAYMARCH_FRACTAL</span></div>
+<p>まずは <code>/obj</code> で <b>SHADER_CITY</b> を1回クリック。下の項目は、このノードのパラメータ欄にあります。パラメータ欄が見えない場合はネットワーク上で <a href="https://www.sidefx.com/docs/houdini/network/shortcuts.html"><kbd>P</kbd></a>。画像の細部を確かめるときは 640 × 400、試行中は 320 × 200 がおすすめです。</p>
+<div class="settings">
+<div><span>Preview Width / Height</span><b>640 / 400</b></div>
+<div><span>Vertical FOV</span><b id="readFov">40°</b></div>
+<div><span>Camera Position　X / Y / Z</span><b id="readCamera">2.7 / 1.42 / 2.85</b></div>
+<div><span>Camera Target　X / Y / Z</span><b>0 / 0 / 0</b></div>
+</div><p class="fine">上の比較で選んだ値です。画角と視点を別々に動かすと、形が変わったのか、見え方が変わったのかを切り分けられます。</p></li>
+<li><h3 id="editTitle">8乗のままなら、ここは飛ばせます</h3>
+<p>形も変えるなら <b>SHADER_CITY</b> をダブルクリックし、<b>RAYMARCH_FRACTAL</b> を選択。VEX は Houdini 内で計算を書く言語です。<a href="https://www.sidefx.com/docs/houdini/nodes/sop/attribwrangle.html">VEXpression</a> で <code>if(mode==0)</code> の中の <code>float a=acos</code> を探し、そこから <code>+p;</code> で終わる行までの4行だけをまとめて置き換えます。</p>
+<div class="codehead"><strong id="vexTitle">8乗用の4行</strong><button data-copy="powerVex">コードをコピー</button></div>
+<pre><code id="powerVex">float a=acos(clamp(z.y/max(r,1e-7),-1.,1.))*8;
+float b=atan2(z.z,z.x)*8;
+dr=8*pow(r,7)*dr+1;
+z=pow(r,8)*set(sin(a)*cos(b),cos(a),sin(a)*sin(b))+p;</code></pre><p>ここでの <code>p</code> は空間上の点です。何乗するかを決める数は角度・半径・距離の見積もりにまたがっています。5乗なら角度は5倍、半径は5乗、<code>dr</code> の式には 5 と 4 が入ります。<code>j&lt;13</code> は繰り返す回数なので、ここでは触りません。</p></li>
+<li><h3>点の色を PNG に書き出す</h3>
+<p>この HIP は画面の1画素を1つの点として扱います。ビューポートに点の板が見えれば、その点の色 <code>Cd</code> に絵が入っています。カメラやライトの値はこのネットワークが計算します。</p>
+<p>編集したシーンを保存し、次の補助スクリプトを同じフォルダに置きます。作品別 ZIP の <code>render_frame.py</code> と同じものです。Houdini のコマンドライン環境でそのフォルダに移動し、保存したファイル名に合わせて実行します。</p>
+<a href="downloads/render_frame.py" download>PNG 書き出し用 render_frame.py を保存 ↓</a>
+<div class="codehead"><strong>1フレーム目を保存</strong><button data-copy="cmd">コマンドをコピー</button></div><pre><code id="cmd">hython render_frame.py my_scene.hiplc test01.png --frame 1</code></pre>
+<p class="fine">拡張子が .hip の場合も実際の名前に合わせます。すでにある PNG は上書きしないので、2回目は test02.png などに変更します。末尾に <code>--preview</code> を付けると 320 × 200 で出力できます。</p>
+</li></ol>
+<details class="note"><summary>何も変わらない、画面が真っ暗、元に戻したいとき</summary><p>まず比較を初期値に戻し、ZIP の原本と見比べます。Camera Position と Target が同じ、または視線が真上・真下を向いていると、左右の向きを決める外積がゼロになります。真上付近の例で Z を 0.40 残したのはこのためです。</p><p>別のシーンを保存していないか、式の分岐が実際に使われているかも確認しましょう。数式を変えた直後に壊れたら、変更を元に戻し、先に画角だけで書き出せるか確かめます。</p></details>
+</section><section class="chapter" id="orbit">
+<div class="n">02　/　数学の寄り道</div>
+<h2>小さな房の上に、また小さな房。</h2>
+<p>画角を14°にすると、さっきまでザラザラしていた表面が、小さな芽の集まりに見えてきます。その芽にも小さな突起があります。<b>見る尺度を変えても、似た形や細かな構造が繰り返し現れる</b>。これがフラクタルを見つける手がかりです。</p>
+<p>これほど細かい形を、芽の位置を一つずつ決めずに作れるのはなぜでしょう。いったん平面に戻って、足し算と掛け算だけで絵を描いてみます。</p>
+<h3>0から始めて、二乗して、同じ数を足す</h3>
+<p>足す数を <i>c</i> とします。1を選ぶと、0、1、2、5、26……と飛び出していきます。−1を選ぶと、0と−1を行ったり来たり。では、−2はどちらでしょう？</p>
+<div class="wide mathlab">
+<div><div class="canvasframe"><canvas id="plane" width="760" height="494" tabindex="0" aria-label="マンデルブロ集合の地図。クリックか矢印キーで足す数を選ぶ"></canvas><span id="mark" aria-hidden="true"></span></div>
+<div class="stageTools"><button id="whole" aria-pressed="true">全体</button><button id="valley" aria-pressed="false">タツノオトシゴの谷</button><button id="zoomIn">選んだ点を拡大 ＋</button></div></div>
+<div class="readout"><div class="n">点を選んでみよう</div><div id="values" class="options"><button data-c="1,0">1</button><button data-c="-1,0">−1</button><button data-c="-2,0">−2</button><button data-c="0.26,0">0.26</button></div>
+<div class="equation">z<sub>次</sub> = z² + c</div><div id="complex"></div><div id="track"></div><p id="answer" role="status"></p><p class="fine">青緑から金色に近づくほど、外へ出るまでの計算が長くかかったところ。黒は今回の上限まで半径2を超えなかった点です。</p></div>
+</div>
+<p>横の値を実部、縦の値を虚部と呼び、2つを組にした <b>複素数</b> を使えば、紙の上のどこでも同じ遊びができます。<i>c</i> を決め、0から出発して何度繰り返しても大きさが一定の範囲にとどまるなら、その <i>c</i> は<a href="https://mathworld.wolfram.com/MandelbrotSet.html">マンデルブロ集合</a>に入ります。</p>
+<p>地図上の好きな点を選ぶと、そこを中心に拡大できます。横の数字が同じでも、少し上に移動するとどうなるでしょう。「タツノオトシゴの谷」を押して、渦の縁を選んで拡大してみてください。黒いかたまりの脇に、小さな島や渦が見えます。平面の模様を決めているのは、各点が持つ数の行く末です。</p>
+<details class="note"><summary>横と縦の数字を、どうやって二乗する？</summary>
+<p>横が <i>x</i>、縦が <i>y</i> の点を <i>x + yi</i> と書きます。ここで <i>i</i> は二乗すると −1 になる数です。括弧を展開すると、(x + yi)² = (x² − y²) + 2xyi。次の横は x² − y²、縦は 2xy。あとは選んだ点の横と縦をそれぞれ足します。</p><p>たとえば真上の点 <i>i</i> を二乗すると、左の点 −1 へ。90° の向きが180° になりました。これが、立体の式で角度を何倍にもする発想につながります。</p></details>
+<details class="note"><summary>半径がちょうど2のときは、なぜ続けるの？</summary>
+<p>−2 を足すと 0 → −2 → 2 → 2 と続きます。半径2の上に居続ける点を捨ててしまうと、判定が変わります。</p><p>この式で |c| ≤ 2 なら、|z| &gt; 2 に達したとき、次の大きさは少なくとも |z|² − 2 です。差は (|z| − 2)(|z| + 1) 以上なので、そこから先は遠ざかる一方。|c| &gt; 2 なら初回で |z| = |c| となり、その後も |z|² − |c| &gt; |z| が続きます。逆に、有限回で外へ出なかっただけでは、ずっと残るかどうかは決まりません。0.26 は何回目で出るでしょう。</p></details>
+<h3>三次元にすると、どこに「8」が出てくる？</h3>
+<p>平面で複素数を二乗すると、原点からの距離は二乗され、向きの角度は2倍になります。入門 HIP はこれを手がかりに、空間の向きを表す2つの角度をそれぞれ8倍し、距離を8乗して、調べている点の座標を足します。三次元への広げ方はいくつもあり、<a href="https://www.skytopia.com/project/fractal/mandelbulb">Daniel White の探索記録</a>には、試行錯誤の途中の形も並んでいます。</p>
+<div class="angles"><div><span>0.8 を8乗</span><strong>0.168</strong><small>中心へ縮む</small></div><div><span>1.2 を8乗</span><strong>4.300</strong><small>外へ広がる</small></div><div><span>30° を8倍</span><strong>240°</strong><small>向きが変わる</small></div></div>
+<p>これは点の座標を足す直前の計算です。距離が1より少し大きいか小さいかで、次の一歩が大きく変わります。見た目を予想してから <a href="learn.html?p=8&amp;c=2&amp;f=24#try">真上付近の8乗</a> を開き、5乗へ切り替えてみてください。何枚の花びらに見えますか？</p>
+<p class="fine">平面地図は二次のマンデルブロ集合、立体は球面座標を使ったマンデルバルブです。上の半径2の判定は平面の式についての話です。配布 HIP は別の計算で半径3.5を使います。<a href="technical.html#sec-2">距離推定式と実装を見る →</a></p>
+</section>
+<section class="chapter" id="recipes">
+<div class="n">03　/　作品を分解する</div>
+<h2>同じカメラで、形だけを変えてみる。</h2>
+<p>どの絵に手を入れたいですか。下の10作品は元の HIP と、ひとつの値を変えた HIP を同じ条件で描いたものです。最初に「何が残って、何が動くか」を予想してから、画像とコードを見比べてみてください。</p>
+<p>どの作品でも <code>/obj/SHADER_CITY</code> の <b>Vertical FOV</b> はキーフレームのない入口です。一方、10作品の <b>Camera Position</b> には72個ずつキーがあります。まず画角だけで構図を探し、形を触るときは元の画角に戻します。</p>
+<div class="wide cases"><div class="casepicker" aria-label="作品の選択"><button data-work="002" aria-controls="case-002">002　壁の傾き</button><button data-work="009" aria-controls="case-009">009　膜の厚み</button><button data-work="010" aria-controls="case-010">010　らせん</button><button data-work="017" aria-controls="case-017">017　ねじれ</button><button data-work="018" aria-controls="case-018">018　折り返し</button><button data-work="019" aria-controls="case-019">019　谷の起伏</button><button data-work="033" aria-controls="case-033">033　回転</button><button data-work="035" aria-controls="case-035">035　断面</button><button data-work="043" aria-controls="case-043">043　次数</button><button data-work="052" aria-controls="case-052">052　変形の強さ</button></div><article class="recipe" id="case-002" data-frame="1" data-fov="73"><h3>002　縦穴を横切る壁の向きを変える</h3>
+<p>第1フレーム　／　Vertical FOV 73°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/002-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/002-a.webp" alt="002 変更前の壁の傾き"></a><figcaption>変更前　<b>0.21</b></figcaption></figure>
+<figure><a href="assets/learn/002-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/002-b.webp" alt="002 壁の傾きを−0.35に変更"></a><figcaption>変更後　<b>−0.35</b></figcaption></figure></div>
+<p class="what">奥へ進むほど横にずれる量です。上の橋のような壁と、中央の抜けの位置を見比べてみてください。0 にすると、奥行きに比例するずれが消えます。高さに応じた波は残ります。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">q.x+=.21*q.z+.10*sin(q.y*3.2);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-002">変更後をコピー</button></div><pre><code id="after-002">q.x+=-.35*q.z+.10*sin(q.y*3.2);</code></pre>
+<div class="recipefoot"><a href="downloads/002_Mandelbulb_Houdini.zip" download class="action">002 の HIP を保存 ↓</a>
+<a href="technical.html#work-002">式を読む →</a><a href="works/002.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-009" data-frame="1" data-fov="67"><h3>009　薄い膜から、奥の光を探す</h3>
+<p>第1フレーム　／　Vertical FOV 67°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/009-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/009-a.webp" alt="009 変更前の膜の厚み"></a><figcaption>変更前　<b>0.46</b></figcaption></figure>
+<figure><a href="assets/learn/009-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/009-b.webp" alt="009 膜の厚みを0.24に変更"></a><figcaption>変更後　<b>0.24</b></figcaption></figure></div>
+<p class="what">中央の明るい穴を囲む曲面に注目。周期的な模様を作る式のうち、表面として残す幅を狭めます。0.12 の振幅を固定して、次は中間の 0.35 を試してみましょう。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">float width=.46+.12*sin(p.z*1.74+p.x*.85);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-009">変更後をコピー</button></div><pre><code id="after-009">float width=.24+.12*sin(p.z*1.74+p.x*.85);</code></pre>
+<div class="recipefoot"><a href="downloads/009_Mandelbulb_Houdini.zip" download class="action">009 の HIP を保存 ↓</a>
+<a href="technical.html#work-009">式を読む →</a><a href="works/009.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-010" data-frame="1" data-fov="65"><h3>010　らせんを逆向きに巻く</h3>
+<p>第1フレーム　／　Vertical FOV 65°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/010-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/010-a.webp" alt="010 変更前のらせん"></a><figcaption>変更前　<b>1.35</b></figcaption></figure>
+<figure><a href="assets/learn/010-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/010-b.webp" alt="010 らせんを−0.8に変更"></a><figcaption>変更後　<b>−0.8</b></figcaption></figure></div>
+<p class="what">中央の光に向かう筋を目でなぞってみてください。奥行きに応じて断面を回す係数です。符号で向き、絶対値で回す速さが変わります。0 にしても他の溝の模様は残ります。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">q=rZ(q-set(.16*sin(2.7*p.z),.12*cos(2.3*p.z),0),q.z*1.35);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-010">変更後をコピー</button></div><pre><code id="after-010">q=rZ(q-set(.16*sin(2.7*p.z),.12*cos(2.3*p.z),0),q.z*(-.8));</code></pre>
+<div class="recipefoot"><a href="downloads/010_Mandelbulb_Houdini.zip" download class="action">010 の HIP を保存 ↓</a>
+<a href="technical.html#work-010">式を読む →</a><a href="works/010.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-017" data-frame="1" data-fov="64"><h3>017　ねじれをほどき、通路の奥を見せる</h3>
+<p>第1フレーム　／　Vertical FOV 64°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/017-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/017-a.webp" alt="017 変更前のねじれ"></a><figcaption>変更前　<b>0.47</b></figcaption></figure>
+<figure><a href="assets/learn/017-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/017-b.webp" alt="017 ねじれを0.08に変更"></a><figcaption>変更後　<b>0.08</b></figcaption></figure></div>
+<p class="what">中央の青い開口部の周りを比べます。波の振れ幅を下げると入口の輪郭が読みやすくなります。奥行きとともに一定の割合で回る項は残しています。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">float twist=.47*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-017">変更後をコピー</button></div><pre><code id="after-017">float twist=.08*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
+<div class="recipefoot"><a href="downloads/017_Mandelbulb_Houdini.zip" download class="action">017 の HIP を保存 ↓</a>
+<a href="technical.html#work-017">式を読む →</a><a href="works/017.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-018" data-frame="1" data-fov="66"><h3>018　小さな回転を12回重ねる</h3>
+<p>第1フレーム　／　Vertical FOV 66°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/018-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/018-a.webp" alt="018 変更前の折り返し"></a><figcaption>変更前　<b>0.065</b></figcaption></figure>
+<figure><a href="assets/learn/018-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/018-b.webp" alt="018 折り返しを0.16に変更"></a><figcaption>変更後　<b>0.16</b></figcaption></figure></div>
+<p class="what">上半分の細かい穴と、手前の棚の縁を比べてみましょう。折り返すたびに加える回転の角度です。単位はラジアン。途中で拡大や折り返しも挟むので、一度に同じ合計角を回した形とは違います。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">z=rY(z*f,.065); dr*=f;</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-018">変更後をコピー</button></div><pre><code id="after-018">z=rY(z*f,.16); dr*=f;</code></pre>
+<div class="recipefoot"><a href="downloads/018_Mandelbulb_Houdini.zip" download class="action">018 の HIP を保存 ↓</a>
+<a href="technical.html#work-018">式を読む →</a><a href="works/018.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-019" data-frame="1" data-fov="61"><h3>019　谷底をなだらかにする</h3>
+<p>第1フレーム　／　Vertical FOV 61°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/019-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/019-a.webp" alt="019 変更前の谷の起伏"></a><figcaption>変更前　<b>0.22</b></figcaption></figure>
+<figure><a href="assets/learn/019-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/019-b.webp" alt="019 谷の起伏を0.03に変更"></a><figcaption>変更後　<b>0.03</b></figcaption></figure></div>
+<p class="what">右側の明るい足場をたどると、段差の流れが変わります。奥行きに応じて座標を上下させる幅だけを小さくしました。0 にしても、階段状に高さを切り替える floor の働きは残ります。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">vector q=p; q.y+=.22*sin(p.z*1.43)+.12*p.x;</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-019">変更後をコピー</button></div><pre><code id="after-019">vector q=p; q.y+=.03*sin(p.z*1.43)+.12*p.x;</code></pre>
+<div class="recipefoot"><a href="downloads/019_Mandelbulb_Houdini.zip" download class="action">019 の HIP を保存 ↓</a>
+<a href="technical.html#work-019">式を読む →</a><a href="works/019.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-033" data-frame="1" data-fov="38"><h3>033　赤い塊のひだをほどく</h3>
+<p>第1フレーム　／　Vertical FOV 38°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/033-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/033-a.webp" alt="033 変更前の回転"></a><figcaption>変更前　<b>0.39</b></figcaption></figure>
+<figure><a href="assets/learn/033-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/033-b.webp" alt="033 回転を0.09に変更"></a><figcaption>変更後　<b>0.09</b></figcaption></figure></div>
+<p class="what">左上から中心へ向かうひだを追ってみましょう。球面座標から戻した形を、各反復で X 軸のまわりに少しずつ回します。4乗の規則はそのままです。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">q=turnX(q,.39);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-033">変更後をコピー</button></div><pre><code id="after-033">q=turnX(q,.09);</code></pre>
+<div class="recipefoot"><a href="downloads/033_Mandelbulb_Houdini.zip" download class="action">033 の HIP を保存 ↓</a>
+<a href="technical.html#work-033">式を読む →</a><a href="works/033.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-035" data-frame="1" data-fov="65"><h3>035　四次元の形を、違う位置で切る</h3>
+<p>第1フレーム　／　Vertical FOV 65°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/035-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/035-a.webp" alt="035 変更前の断面"></a><figcaption>変更前　<b>0.11</b></figcaption></figure>
+<figure><a href="assets/learn/035-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/035-b.webp" alt="035 断面を0.32に変更"></a><figcaption>変更後　<b>0.32</b></figcaption></figure></div>
+<p class="what">輪の内側を横切る金色の帯が変わります。球を異なる高さで切ると断面の円が大小に変わるのと同じ発想です。4つ目の座標だけを動かして、輪が閉じる位置を探してみてください。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">vector4 z=set(p.x,p.y,p.z,.11);</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-035">変更後をコピー</button></div><pre><code id="after-035">vector4 z=set(p.x,p.y,p.z,.32);</code></pre>
+<div class="recipefoot"><a href="downloads/035_Mandelbulb_Houdini.zip" download class="action">035 の HIP を保存 ↓</a>
+<a href="technical.html#work-035">式を読む →</a><a href="works/035.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-043" data-frame="1" data-fov="65"><h3>043　5乗の世界を6乗にする</h3>
+<p>第1フレーム　／　Vertical FOV 65°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/043-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/043-a.webp" alt="043 変更前の次数"></a><figcaption>変更前　<b>5</b></figcaption></figure>
+<figure><a href="assets/learn/043-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/043-b.webp" alt="043 次数を6に変更"></a><figcaption>変更後　<b>6</b></figcaption></figure></div>
+<p class="what">中央の枝が広がる向きと、右側の細長い筋に注目。ここでは角度、半径、距離推定が変数 k を共有しています。入門作例で4行に散らばっていた次数が、1か所で変えられます。</p>
+<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
+<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">float k=5.;</code></pre>
+<div class="codehead"><strong>変更後</strong><button data-copy="after-043">変更後をコピー</button></div><pre><code id="after-043">float k=6.;</code></pre>
+<div class="recipefoot"><a href="downloads/043_Mandelbulb_Houdini.zip" download class="action">043 の HIP を保存 ↓</a>
+<a href="technical.html#work-043">式を読む →</a><a href="works/043.html">動画を見る →</a></div></article>
+<article class="recipe" id="case-052" data-frame="72" data-fov="68"><h3>052　時間による変形だけを止める</h3>
+<p>第72フレーム　／　Vertical FOV 68°　／　384 × 240</p>
+<div class="pair"><figure><a href="assets/learn/052-a.webp"><img width="384" height="240" loading="lazy" src="assets/learn/052-a.webp" alt="052 変更前の変形の強さ"></a><figcaption>変更前　<b>1</b></figcaption></figure>
+<figure><a href="assets/learn/052-b.webp"><img width="384" height="240" loading="lazy" src="assets/learn/052-b.webp" alt="052 変形の強さを0に変更"></a><figcaption>変更後　<b>0</b></figcaption></figure></div>
+<p class="what">上下をつなぐ細い膜に注目。72フレーム目のカメラを固定し、変形に掛ける強さを0にしました。1フレーム目は時間の重みが0なので差が見えません。72フレーム目では重みが約0.999になります。</p>
+<p class="where">親の <code>/obj/SHADER_CITY</code> で <b>Recursive rotation and ridge amplitude</b>（morph_strength）を変更します。アニメーションの付いた weight はそのままにします。</p>
+<div class="codehead"><strong>パラメータの値　変更前</strong></div><pre><code class="original">Recursive rotation and ridge amplitude = 1</code></pre>
+<div class="codehead"><strong>変更後</strong></div><pre><code id="after-052">Recursive rotation and ridge amplitude = 0</code></pre>
+<div class="recipefoot"><a href="downloads/052_Mandelbulb_Houdini.zip" download class="action">052 の HIP を保存 ↓</a>
+<a href="technical.html#work-052">式を読む →</a><a href="works/052.html">動画を見る →</a></div></article></div>
+<details class="note"><summary>同じ数字が何か所もあるときは？</summary><p>検索には前後の変数名も含め、該当箇所だけを変更します。017 と 018 のコードには似た分岐があります。017 で <code>if(1==1)</code> の中にある twist を変更しても、018 では同じ箇所が <code>if(2==1)</code> となり実行されません。手を加える前に、今通っている分岐を追ってみましょう。</p></details>
+</section>
+<section class="chapter" id="design">
+<div class="n">04　/　変数の設計</div>
+<h2>「洞窟にしたい」を、どう数にするか。</h2>
+<p>たとえば「光の差す洞窟を作りたい」。このままだと、暗くするのか、穴を開けるのか、穴の中へカメラを置くのか迷います。そこで一度、<b>絵の中で指させるもの</b>に分けます。</p>
+<div class="choices">
+<a href="learn.html?work=009#recipes"><b>向こう側の光を増やす</b><span>009　膜の幅を薄くする。白く抜ける場所と、残したい壁の厚みを比べる。</span></a>
+<a href="learn.html?work=017#recipes"><b>入口の奥へ視線を誘う</b><span>017　通路のねじれを弱める。奥まで見えたときに失った手前の陰影を探す。</span></a>
+<a href="learn.html?work=035#recipes"><b>輪の内側に、もう一本の橋を探す</b><span>035　四次元の切り口をずらす。輪と輪がつながる場所を追う。</span></a>
+</div>
+<h3>「形」と「撮り方」を別々に記録する</h3>
+<p>小さな島を大きく写したいだけなら、数式を変える前に画角を狭めます。穴の数や位置を変えたいなら、視点・画角・時刻を固定します。同じ変化に見えても、後でカメラを動かすと違いが出ます。</p>
+<div class="tablebox"><table><thead><tr><th>役割</th><th>例</th><th>実験で気をつけること</th></tr></thead><tbody>
+<tr><td>形を決める</td><td>何乗するか、ねじれの振幅</td><td>整数と連続量を分ける。角度に非整数を掛けると、方位角の継ぎ目が見える場合がある。</td></tr>
+<tr><td>変化を配分する</td><td>強さ × 時間の重み</td><td>052 は重みが0のとき、強さを動かしても効果が見えない。両端と途中で確認する。</td></tr>
+<tr><td>計算を止める</td><td>反復上限、脱出半径、レイの歩数</td><td>細部が消えた理由を追えるよう、一度に動かす上限はひとつ。</td></tr>
+</tbody></table></div>
+<h3>何度も変える数字には、名前をつける</h3>
+<p>017 のねじれを何度も試すなら、振幅を <code>amp</code> として取り出します。深さ方向に何回うねるかを決める <code>freq</code>、まっすぐ進むほど回す <code>drift</code> と分けると、次の一手が具体的になります。</p>
+<div class="codehead"><strong>017 の float twist で始まる行を置換</strong><button data-copy="named">コードをコピー</button></div>
+<pre><code id="named">float amp   = 0.47;
+float freq  = 1.8;
+float drift = 0.12;
+float twist = amp * sin(q.z * freq) + drift * q.z;
+q = rZ(q, twist);</code></pre>
+<p>まず元の絵と一致するかを確認し、次に <code>amp</code> を 0.08 へ。振幅を戻して <code>freq</code> だけを 3.6 にすると、同じ奥行きでうねる回数は2倍になります。最後に振幅を0にして、まだ回転が残る理由を式の中に探してください。</p>
+<details class="note"><summary>上級編　スライダーを作るなら何を結ぶ？</summary><p>VEXpression の中で <code>float amp = chf("twist_amp");</code> と書き、Wrangle の Create Spare Parameters でパラメータを作ります。作成直後の値を <b>0.47</b> に設定して、基準の構図に戻します。これは現在の Wrangle 上のチャンネルです。親の値を読む <code>chf("../lensfov")</code> と参照先が異なります。</p><p>Power 8 では「何乗か」というひとつのつまみから角度、半径、距離推定の補助量をまとめて更新します。次数を <i>n</i> としたとき、半径の変化率に <i>n r<sup>n−1</sup></i> が現れるためです。ねじれを加えた式では角度方向の伸びも変わります。<a href="technical.html#sec-15">レイの歩幅と細部の欠け</a>も見直しましょう。</p></details>
+</section><section class="chapter" id="prune">
+<div class="n">05　/　アルゴリズムの選び方</div>
+<h2>繰り返しを半分にしたら、<br>計算時間も半分になる？</h2>
+<p>入門 HIP の <code>if(mode==0)</code> の中にある <code>j&lt;13</code> は、形を調べる上限です。13を8、5、3に変え、元の画角40°で出力しました。どこまで減らすと「別の形」に見えますか。</p>
+<div class="wide iteration"><figure><a href="assets/learn/iter-13.webp"><img src="assets/learn/iter-13.webp" loading="lazy" width="320" height="200" alt="反復上限13回の形"></a><figcaption><b>13回　311.2 ms</b>差のある画素　0</figcaption></figure><figure><a href="assets/learn/iter-8.webp"><img src="assets/learn/iter-8.webp" loading="lazy" width="320" height="200" alt="反復上限8回の形"></a><figcaption><b>8回　308.1 ms</b>差のある画素　21</figcaption></figure><figure><a href="assets/learn/iter-5.webp"><img src="assets/learn/iter-5.webp" loading="lazy" width="320" height="200" alt="反復上限5回の形"></a><figcaption><b>5回　243.5 ms</b>差のある画素　7,919</figcaption></figure><figure><a href="assets/learn/iter-3.webp"><img src="assets/learn/iter-3.webp" loading="lazy" width="320" height="200" alt="反復上限3回の形"></a><figcaption><b>3回　111.7 ms</b>差のある画素　17,815</figcaption></figure></div>
+<p class="fine">画像は各320 × 200。差は13回版と比べて、RGB いずれかの値が8階調を超えて変わった画素数です。画像を選ぶと原寸のファイルを開けます。</p>
+<h3>13回から8回に減らしても、差は約3ミリ秒。</h3>
+<p>上限を約4割減らしたのに、今回の中央値は311.2ミリ秒から308.1ミリ秒へ。計測ごとのばらつきもあるので、ここからはっきりした高速化は読み取れません。式をたどると、途中で半径3.5を超えた点はその場で計算を終えています。上限に届かない点では、上限を変えても仕事は減りません。陰影やレイの進み方も全体の時間に影響します。</p>
+<p>一方、5回版では約12%の画素で差が出ました。小さな穴を残す目的なら13回を基準にします。大きなうねりを探すなら、3回版のつるりとした層を別案として残すのも面白い。<b>速く作るための省略が、形を作る操作になる</b>例です。</p>
+<details class="note"><summary>計測の条件と全20回の記録</summary>
+<p>Windows、Houdini 22.0.466 Indie、Core i9-13900KF、Houdini のスレッド上限6。各回で別のカメラ位置を一度計算してから元に戻し、Wrangle のジオメトリ取得から Cd 配列の読み出しまでを計測しました。各条件5回、実行順を変更しています。ファイルの読み込み、PNG 変換、保存時間は含みません。</p>
+<div class="tablebox"><table><thead><tr><th>上限</th><th>各回の所要時間（ms）</th><th>中央値</th></tr></thead><tbody><tr><td>13回</td><td>315.0　309.5　311.2　322.2　310.2</td><td>311.2</td></tr><tr><td>8回</td><td>307.7　306.7　308.1　311.4　309.1</td><td>308.1</td></tr><tr><td>5回</td><td>242.8　243.5　242.9　252.0　247.9</td><td>243.5</td></tr><tr><td>3回</td><td>111.5　112.2　111.7　112.7　110.8</td><td>111.7</td></tr></tbody></table></div>
+<p>差の集計はWeb用の画像圧縮前に、色を8ビットに量子化して行いました。しきい値8はこの比較で選んだ目安です。近景では同じ結果になるとは限りません。<a href="assets/learn/measurements.json">実測値を開く</a></p></details>
+<h3>計算を始める前に、外れる光線を見分ける</h3>
+<p>画面の四隅は、最初から最後まで空です。形全体をすっぽり包む透明な球を想像してみてください。その球を通らない光線なら、中の形にも当たりません。空の色だけ計算すれば済みます。これが、結果に影響しない計算を早めに省く「枝刈り」の一例です。</p>
+<div class="wide bounds">
+<figure><a href="assets/learn/bound-0.webp"><img loading="lazy" src="assets/learn/bound-0.webp" alt="全光線を計算した基準画像" width="320" height="200"></a><figcaption><b>元の式　313.4 ms</b>全方向を調べる</figcaption></figure>
+<figure><a href="assets/learn/bound-1.6.webp"><img loading="lazy" src="assets/learn/bound-1.6.webp" alt="半径1.6で外側だけを省略した画像" width="320" height="200"></a><figcaption><b>半径 1.6　301.1 ms</b>全64,000画素が一致</figcaption></figure>
+<figure><a href="assets/learn/bound-0.8.webp"><img loading="lazy" src="assets/learn/bound-0.8.webp" alt="小さすぎる半径によって周辺の突起が切れた画像" width="320" height="200"></a><figcaption><b>半径 0.8　158.7 ms</b>6,647画素が変化。輪郭が欠けた</figcaption></figure>
+</div>
+<p>小さすぎる球を使うと、芽が生えていた外周が円形に切られます。描画時間だけで候補を選ぶと、この失敗案が勝ってしまいます。そこで「元の輪郭を保てる」を先に条件にして、通ったものだけで時間を比較します。</p>
+<details class="note"><summary>入門 HIP に2行の枝刈りを入れてみる</summary>
+<p>8乗、画角40°、元の視点に戻します。<code>RAYMARCH_FRACTAL</code> で、光線を進める <code>for(int i=0;i&lt;180;i++){</code> の1行を次の2行に置き換えます。</p>
+<div class="codehead"><strong>光線の歩数を先に決める</strong><button data-copy="skip">コードをコピー</button></div>
+<pre><code id="skip">int steps = length(cross(cp,rd)) &gt; 1.6 ? 0 : 180;
+for(int i=0;i&lt;steps;i++){</code></pre>
+<p><code>cp</code> はカメラの位置、<code>rd</code> は長さ1の視線方向です。2本のベクトルが作る平行四辺形の面積は、外積の長さです。底辺が1なので、そのまま高さ、つまり原点と視線の直線との最短距離になります。これが球の半径を超えるなら、ループの回数を0にできます。</p>
+<p>ではなぜ 1.6 で足りるのでしょう。入門版の8乗では初回に z = c となります。半径 r が 1.6 以上なら、次の大きさは最小でも r⁸ − r で、1.6⁸ − 1.6 は約41.35。脱出判定の3.5を大きく超えます。これが原点を中心にこの球を試した理由です。</p>
+<p>今回の確認は、上の構図・320 × 200・上限13回の条件に限ります。先ほどとは別の5回計測の中央値で、ここでは1階調でも変わった画素を数えました。有限の歩幅や判定誤差もあるので、別の視点では再確認しましょう。形を移動したときや反復式を変えたときは、中心と半径も見直してください。<a href="assets/learn/bounds.json">全計測値を開く</a></p></details>
+<h3>採用しなかった式からも、絵の作り方を拾う</h3>
+<p>画面の手前に薄い壁、その先に光の抜けがほしいとします。試す式を3つに絞って、同じ問いを当ててみます。</p>
+<ul class="observations">
+<li><b>膜に穴がほしい</b>　<a href="learn.html?work=009#recipes">009 の周期曲面</a>で幅を下げる。壁が切れすぎたら、穴の位置を動かす前に幅を中間へ戻す。</li>
+<li><b>通路を一本残したい</b>　<a href="learn.html?work=017#recipes">017 のねじれた空洞</a>で開口部を追う。曲がった先が塞がるなら、振幅と回転速度を別々に下げる。</li>
+<li><b>左右に層が続いてほしい</b>　<a href="learn.html?work=019#recipes">019 の棚と谷</a>で床の起伏を抑える。奥行きが消えたら、手前だけ段差を戻す案を立てる。</li>
+</ul>
+<p>次の選考は静止画と動画で分けます。1、36、72フレーム目で同じ開口部を指させるか。前後のフレームで細い縁が点滅しないか。止めたときに好きな絵と、動かしたときに残る絵は、違うことがあります。</p>
+</section>
+<section class="chapter" id="ai">
+<div class="n">06　/　AI と試す</div>
+<h2>「もっと面白く」を、試せる指示に変える。</h2>
+<p>たとえば「奥に光があるのに、手前の壁が厚くて目が届かない」。そう気づいたら、まず残したい部分も画像の中からひとつ選びます。これで AI が変える場所と、こちらが評価する場所を決められます。</p>
+<div class="promptbox">
+<label for="goal">変えたいところ</label><input id="goal" maxlength="160" value="中央の開口部から、もっと奥の光が見えるようにしたい">
+<label for="keep">残したいところ</label><input id="keep" maxlength="160" value="手前のアーチの太さと画面右の暗い壁は残したい">
+<label for="subject">使う HIP</label><select id="subject"><option value="002">002　The Shear Descent</option><option value="009" selected>009　Travertine Weave</option><option value="010">010　The Coiled Sluice</option><option value="017">017　The Torsion Forum</option><option value="018">018　The Fault of Mirrors</option><option value="019">019　The Archive of Ledges</option><option value="033">033　Axis Fold</option><option value="035">035　Quaternion Palimpsest</option><option value="043">043　Pentagonal Drift</option><option value="052">052　Riven Continuum</option></select>
+<div class="codehead"><strong>コードの該当部分と一緒に渡す依頼文</strong><button data-copy="prompt">依頼文をコピー</button></div>
+<pre class="wrap" id="prompt"></pre>
+</div>
+<p>生成したコードを貼る前に、元の式と違う箇所を読みます。たとえば「009 の幅を変更」という依頼で、カメラや照明まで変わっていたら、比較できるようにその変更を外します。</p>
+<h3>やり直すときは、観察を一つ添える</h3>
+<blockquote>0.24では右の壁まで薄くなった。0.46との中間の0.35を試したい。幅の平均値と、場所によって厚みを変える項を分けて説明して。次の一枚で、どこを見れば仮説を確かめられる？</blockquote>
+<p>「失敗した」とだけ記録すると、次の人も同じ場所で迷います。<b>変更前の値、変更後の値、残したい形、失った形</b>を一行で残せば、次に試す範囲が狭まります。AI に渡すのは必要な式や観察メモだけで十分です。</p>
+</section>
+<section class="chapter end"><div class="n">次の一枚</div><h2>同じ式から、違う場所を見つける。</h2>
+<p>最後に、<a href="learn.html?p=5&amp;c=1&amp;f=24#try">5乗・正面・24°</a>から始めて、気になる景色を一枚固定してみてください。ひとつだけ動かすなら、何にしますか。</p>
+<div class="under"><a class="action" href="archive.html">57点の試作を眺める →</a><a href="technical.html">全作品の数式と実装へ →</a></div></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div><script src="assets/learn/experiment.js" defer></script><footer>Houdini / CVEX・GLSL　·　<a href="index.html">作品一覧</a>　·　<a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a></footer></body></html>
