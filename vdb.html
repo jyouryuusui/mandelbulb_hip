@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volume Wrangle と OpenVDB の比較 | Mandelbulb HIP</title>
+  <meta name="description" content="Power 8、四元数 Julia、008 の3例で Fog VDB、Convert Volume、SDF 変換の違いを実測した Houdini シーン。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="index.html">Mandelbulb / Houdini</a>
+      <a class="nav" href="index.html">作例</a>
+      <a class="nav" href="learn.html">パラメータ検証</a>
+      <a class="nav" href="technical.html">技術解説</a>
+      <a class="nav" href="downloads.html">HIP配布</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kicker">Houdini 22 / Volume Wrangle · OpenVDB</div>
+    <h1>Volume Wrangle と OpenVDB の比較</h1>
+    <p class="subtitle">同じ式でも、どこを表面とみなすかで穴の大きさや残る突起が変わります。形を変えたいときは V01、変換の違いを見たいときは V02、ポリゴンから SDF を作りたいときは V03 を開いてください。</p>
+    <div class="links"><a class="button primary" href="downloads/VDB_Houdini.zip" download>VDB 共通 ZIP（33.8 KiB）</a><a class="button" href="downloads.html#vdb">開き方・.vdb の保存</a></div>
+    <p>ZIP を展開して HIP を開き、<code>/obj</code> 内の同名ノードに入ります。黄色の <b>CTRL</b> でパラメータを変更します。各画像は配布版の 72³ 格子から出したメッシュに、比較用の照明を当てたものです。</p>
+    <div class="links"><a class="button" href="#V01">V01　Fog</a><a class="button" href="#V02">V02　Fog → SDF</a><a class="button" href="#V03">V03　メッシュ → SDF</a></div>
+    <section class="recipe-card" id="V01">
+      <h2>V01　Power 8 の Fog VDB</h2>
+      <p><code>V01_Power8.hiplc</code> ／ Volume Wrangle → Convert VDB（Fog）→ Convert VDB（Polygons）</p>
+      <div class="pair">
+        <figure><a href="assets/examples/V01-0.webp"><img src="assets/examples/V01-0.webp" width="768" height="480" loading="lazy" alt="Power 8 ／ Fog Mesh 0.5 ／ 18,792面"></a><figcaption>Power 8 ／ Fog Mesh 0.5 ／ 18,792面</figcaption></figure>
+        <figure><a href="assets/examples/V01-edit.webp"><img src="assets/examples/V01-edit.webp" width="768" height="480" loading="lazy" alt="Power 5 ／ Fog Mesh 0.5 ／ 17,132面"></a><figcaption>Power 5 ／ Fog Mesh 0.5 ／ 17,132面</figcaption></figure>
+      </div>
+      <div>
+          <h3>Power を 8 から 5 に変える</h3>
+          <p>球面上の角度を何倍にするかを変えると、突起の並びが変わります。Grid Samples は 72 に固定して、同じ視点から見比べてみてください。5 のときは 17,132 面になりました。</p>
+          <p>Field は各格子点で最大16回反復し、外へ逃げた点を 0、残った点を 1 にします。隣り合う 0 と 1 の中間に面を置くので、Fog Mesh の等値は 0.5 です。Output を Fog VDB にすると数値の入った格子を取り出せます。</p>
+          <p class="muted">この式は Z 軸を極にします。<a class="text-link" href="downloads.html#power8">CVEX 入門版</a>は Y 軸を使い、脱出条件も異なります。</p>
+      </div>
+    </section>
+    <section class="recipe-card" id="V02">
+      <h2>V02　四元数 Julia の Fog と SDF</h2>
+      <p><code>V02_Julia035.hiplc</code> ／ <a class="text-link" href="works/035.html#case-035">035 の CVEX 版</a>と同じ四元数式を、格子上で19回まで反復します。</p>
+      <p><b>Slice W を 0.11 に固定</b>し、Output を Dense Mesh、Fog Mesh、SDF Mesh の順に切り替えます。中央の穴の周りや、外周から離れた小片がどれだけ残るかに注目してください。</p>
+      <div class="grid">
+        <figure><a href="assets/examples/V02-0.webp"><img src="assets/examples/V02-0.webp" width="768" height="480" loading="lazy" alt="Dense Mesh (0) ／ 12,478面"></a><figcaption>Dense Mesh (0) ／ 12,478面</figcaption></figure>
+        <figure><a href="assets/examples/V02-1.webp"><img src="assets/examples/V02-1.webp" width="768" height="480" loading="lazy" alt="Fog Mesh (0.5) ／ 12,566面"></a><figcaption>Fog Mesh (0.5) ／ 12,566面</figcaption></figure>
+        <figure><a href="assets/examples/V02-2.webp"><img src="assets/examples/V02-2.webp" width="768" height="480" loading="lazy" alt="SDF Mesh (0) ／ 8,324面"></a><figcaption>SDF Mesh (0) ／ 8,324面</figcaption></figure>
+      </div>
+      <h3>なぜ 0 と 0.5 で同じ境界を探せるのか</h3>
+      <p>最初の Volume Wrangle は内側に −1、外側に ＋1 を書きます。この中間は 0 です。まだ境界までの距離は測っていません。次の <code>Binary_Fog</code> で値を変換します。</p>
+      <pre><code>f@density = 0.5 * (1.0 - f@density);</code></pre>
+      <p>−1 は 1、＋1 は 0 になり、中間の 0 は 0.5 に移ります。ここから Convert VDB の <b>Convert Fog to SDF</b> で 0.5 の面を基準に符号付き距離を作り直すと、表面の距離は 0 です。同じ境界を狙っても、格子からの再構成で細い部分に差が出ます。</p>
+      <h3>Slice W を 0.32 に移す</h3>
+      <div class="pair">
+        <figure><a href="assets/examples/V02-0.webp"><img src="assets/examples/V02-0.webp" width="768" height="480" loading="lazy" alt="Dense Mesh ／ W = 0.11"></a><figcaption>Dense Mesh ／ W = 0.11</figcaption></figure>
+        <figure><a href="assets/examples/V02-edit.webp"><img src="assets/examples/V02-edit.webp" width="768" height="480" loading="lazy" alt="Dense Mesh ／ W = 0.32"></a><figcaption>Dense Mesh ／ W = 0.32</figcaption></figure>
+      </div>
+      <p>球を水平に切ると、高さごとに断面の円が変わります。ここでは4番目の座標を固定して、四次元の形を三次元の断面として見ています。W を 0.32 にしたときの面数は順に 10,246、10,294、6,682 でした。</p>
+      <p class="muted">元の 320³ では同じ SDF を Karma で直接描く経路も比較しました。<a class="text-link" href="technical.html#sec-26">元の計測条件と開口部の比較</a>。配布版は SOP と VDB 出力までを収録しています。</p>
+    </section>
+    <section class="recipe-card" id="V03">
+      <h2>V03　008 のメッシュから SDF を生成</h2>
+      <p><code>V03_Field008.hiplc</code> ／ Volume Wrangle → Convert Volume → VDB From Polygons → Convert VDB</p>
+      <div class="pair">
+        <figure><a href="assets/examples/V03-0.webp"><img src="assets/examples/V03-0.webp" width="768" height="480" loading="lazy" alt="Dense Mesh ／ 25,362面"></a><figcaption>Dense Mesh ／ 25,362面</figcaption></figure>
+        <figure><a href="assets/examples/V03-1.webp"><img src="assets/examples/V03-1.webp" width="768" height="480" loading="lazy" alt="SDF Mesh (0) ／ 8,508面"></a><figcaption>SDF Mesh (0) ／ 8,508面</figcaption></figure>
+      </div>
+      <p>008 の元の検証では、連続した値を持つ場から Convert Volume で面を取り出しました。配布版にはそのメッシュを SDF に変換してから面に戻す工程を足しました。薄い壁が途切れる場所を2枚で比べてください。</p>
+      <p><b>Iso Level を 0 から 0.008 へ</b>。最初の Convert Volume が拾う面が変わり、直接変換は 33,942 面、SDF 経由は 26,550 面になります。最後の SDF の等値面は 0 のままです。</p>
+      <div class="pair">
+        <figure><a href="assets/examples/V03-0.webp"><img src="assets/examples/V03-0.webp" width="768" height="480" loading="lazy" alt="Dense Mesh ／ Iso Level = 0"></a><figcaption>Dense Mesh ／ Iso Level = 0</figcaption></figure>
+        <figure><a href="assets/examples/V03-edit.webp"><img src="assets/examples/V03-edit.webp" width="768" height="480" loading="lazy" alt="Dense Mesh ／ Iso Level = 0.008"></a><figcaption>Dense Mesh ／ Iso Level = 0.008</figcaption></figure>
+      </div>
+      <h3>形の代わりに箱が見えたら</h3>
+      <p>試作時に格子の外を 0 で埋めたところ、0.008 の面が格子の端にもでき、全体が箱に覆われました。配布版では Grid の境界を <b>Streak</b> にし、端の値を外まで延長しています。この設定だけで、外箱込みの 65,048 面から 33,942 面に減りました。</p>
+    </section>
+    <h2>解像度と計算量</h2>
+    <p>一辺を 72 から 144 にすると、最初の格子は 72³ ＝ 373,248 点から 144³ ＝ 2,985,984 点へ増えます。後段で空間をまばらに格納する OpenVDB に変換しても、最初の全点の計算は残ります。まずは 72 のままで形を決め、必要なときだけ解像度を上げてください。</p>
+    <section class="recipe-card">
+      <h2>AI に計算の省略を提案してもらうには</h2>
+      <p>例えば V01 の <code>Power8.vfl</code> に次の条件を添えます。どこまで同じ結果を求めるかを先に決めておくと、提案を自分で検証できます。</p>
+      <blockquote>Power は 5 と 8、格子は 72³ と 144³ で比較します。現在の脱出判定は変えず、反復を省ける条件を1つ提案してください。省いても結果が変わらない根拠と、条件を広げすぎた場合の反例を示してください。変更前後で全ボクセルの 0 と 1 を比較し、差の個数と計算時間を別々に報告する検証コードも書いてください。</blockquote>
+      <p>面数が一致しても、別々の場所で穴が開いたり閉じたりすることがあります。まず格子の値を照合し、差があればその位置を確認します。<a class="text-link" href="learn.html#prune">CVEX 側の枝刈り実測</a>では、計算を省きすぎて輪郭が欠けた例も見られます。</p>
+    </section>
+    <div class="links"><a class="button primary" href="downloads/VDB_Houdini.zip" download>VDB 共通 ZIP（33.8 KiB）</a><a class="button" href="downloads.html#vdb">.vdb の保存手順</a><a class="button" href="index.html#vdb">一覧へ</a></div>
+  </main>
+
+  <footer>
+    <span>Houdini 22.0.466 Indie (Windows) 検証記録</span>
+    <span>
+      <a href="archive.html">試作アーカイブ</a> ·
+      <a href="measurement.html">計測データ</a> ·
+      <a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a>
+    </span>
+  </footer>
+</body>
+</html>

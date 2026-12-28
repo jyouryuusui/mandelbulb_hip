@@ -662,3 +662,10 @@ footer a:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Rendered geometry comparisons and portable example commands */
+.recipe-card, .recipe-card li, .recipe-card code { overflow-wrap: anywhere; }
+.recipe-card .grid figure { margin: 0; min-width: 0; }
+.recipe-card .grid img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+.recipe-card .grid figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.recipe-card .pair > * { min-width: 0; }

@@ -283,7 +283,8 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
         <img src="assets/technical/035_vdb.webp" alt="035 四元数JuliaのVDB有限格子化比較" loading="lazy">
         <figcaption>035（四元数Julia）を 320³ ボクセル格子（幅 0.010625）へ変換し、同視点のCVEX参照画像と比較した検証。</figcaption>
       </figure>
-      <p>他アセットとの接触やKarmaレンダリングのために距離場をメッシュ化する場合、<code>Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB</code> の経路を検証しました。</p>
+      <p><a href="vdb.html">VDB 3作の配布版と比較図</a>では、V01 で Power 8 の Fog 化、V02 で 035 の Dense・Fog・SDF、V03 で 008 の等値面から SDF を作る手順を確認できます。初期格子は 72³ です。</p>
+      <p>メッシュから SDF を作る V03 では、<code>Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB</code> の経路を検証しました。</p>
       <p>ここで注意すべき点として、Density Fog とレベルセット SDF では「値 0」の意味が異なります。外部を 0 とした場をそのまま VDB 化して等値面 0 を抽出すると、計算領域の外箱までポリゴン化されます（Power 8 / 218³ 格子での実測：Dense等値面0は 205,741 面だが、単純VDB等値面0は外箱を含み 548,394 面に膨張。等値を +10<sup>−6</sup> にずらすと外箱は消えるが 239,586 面となり形状が変化）。</p>
       <p>また、035（320³・480×300・Karma CPU 16サンプル）で開口近傍のシルエットマスクを CVEX 参照画像と IoU 比較した結果は以下の通りです。</p>
       <div class="tablebox">
@@ -292,7 +293,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
           <tbody>
             <tr><td>Dense Volume 直接等値面</td><td class="num">90.06%</td></tr>
             <tr><td>Fog VDB 等値面</td><td class="num">85.81%</td></tr>
-            <tr><td>SDF 直接抽出</td><td class="num">83.89%</td></tr>
+            <tr><td>SDF を Karma で直接描画</td><td class="num">83.89%</td></tr>
             <tr><td>Fog → SDF → 等値面</td><td class="num">82.38%</td></tr>
           </tbody>
         </table>
@@ -300,6 +301,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
       <p>格子化とSDF変換を経るごとに細い稜線や小さな開口が丸まり、後からSDFスムージングをかけても失われた細部は復元できません。なお、別検証として16視点（12周回＋4近接）からの Gaussian 再構成も試み、未使用2視点でのマスク IoU は 97.66% / 97.55% でしたが、細いエッジのにじみやレンダラー間の投影差が残るため、汎用解とは結論づけていません。</p>
 
       <h2 id="sec-29">9. GLSL 8作の距離関数とVDB生成</h2>
+      <p><a href="downloads.html#glsl">配布用の共通環境（HIP・HDA・GLSL・Python）</a>は固定カメラの軽量 PNG と立体の書き出しに対応します。以下は制作時の条件です。</p>
       <p>A01〜A08 は Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 <code>map(p)</code> を Fragment Shader（プレビュー動画：960×600 / 24fps / 72フレーム / 4サンプル、最大 290 ステップ・AO 8サンプル・影 65 ステップ・Phong風スペキュラ）と Compute Shader（長辺 176 サンプルの有限格子 → VDB SDF、207,300〜1,441,315 面）の両方に供給する構成で検証しました。Fold Radius を <i>F</i>、Iteration Scale を <i>S</i>、Twist を τ と表します。</p>
       <div class="tablebox">
         <table>
@@ -336,7 +338,7 @@ z = -2.22 * z + q;         dr = 2.22 * dr + 1;
       <h3 id="sec-33">再現性と制約</h3>
       <ul>
         <li>検証環境は Windows / Houdini 22.0.466 Indie のみです。別OS・別バージョン・Apprenticeライセンスでの動作は未確認です。</li>
-        <li>配布HIPは10点すべてを別フォルダに展開し、96×60解像度・スレッド上限2で第1フレームが再描画できること（計 46.115 秒）を確認済みです（詳細は <a href="downloads.html">HIP配布</a>）。</li>
+        <li>CVEX の配布HIPは10点すべてを別フォルダに展開し、96×60解像度・スレッド上限2で第1フレームが再描画できること（計 46.115 秒）を確認済みです（詳細は <a href="downloads.html">HIP配布</a>）。</li>
         <li>反復上限やバウンディング球による枝刈りの条件統制ベンチマークは <a href="learn.html#prune">パラメータ検証</a> に掲載しています。</li>
       </ul>
 

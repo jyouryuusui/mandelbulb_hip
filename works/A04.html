@@ -40,12 +40,27 @@
           
         </dl>
         <div class="links">
-          <span class="pill">動画・静止画のみ（HIP配布対象外）</span>
+          <a class="button primary" href="../downloads/GLSL_Houdini.zip" download>GLSL 共通 ZIP（39.9 KiB）</a>
+          <a class="button" href="../downloads.html#glsl">初回セットアップ</a>
           <a class="button" href="../technical.html#formula-A04">数式解説を読む</a>
         </div>
         <p style="margin-top:14px;font-size:13.5px"><a class="text-link" href="../assets/movies/A04.mp4" download>軽量プレビューMP4を保存（456.2 KiB）</a></p>
       </div>
     </div>
+
+    <section class="recipe-card" id="experiment">
+      <h2>Iteration Scale の変更（1 → 1.07）</h2>
+      <p>球反転の倍率に掛ける係数を7%増やします。倍率には下限があるので、位置によって変化の大きさが違います。</p>
+      <div class="pair">
+        <figure><a href="../assets/examples/A04-0.webp"><img src="../assets/examples/A04-0.webp" width="640" height="400" loading="lazy" alt="Iteration Scale = 1"></a><figcaption>Iteration Scale = 1</figcaption></figure>
+        <figure><a href="../assets/examples/A04-1.webp"><img src="../assets/examples/A04-1.webp" width="640" height="400" loading="lazy" alt="Iteration Scale = 1.07"></a><figcaption>Iteration Scale = 1.07</figcaption></figure>
+      </div>
+      <p>Houdini では <code>/obj/GLSL_Fractals/Forms</code> で Form を A04 にし、<b>Reset Formula and Fit Crop</b> を押してから Iteration Scale を変えます。PNG は <b>Render Selected Form (GPU)</b> で保存します。</p>
+      <p><a class="text-link" href="../downloads.html#glsl">初回セットアップ</a>後は、次の2行でも同じ比較ができます。</p>
+      <pre><code>.\.venv\Scripts\python.exe render.py A04
+.\.venv\Scripts\python.exe render.py A04 --scale 1.07</code></pre>
+      <p class="muted">比較画像は 640×400、固定カメラ、1サンプル、ブルームなし。動画の中間フレームとは条件が異なります。</p>
+    </section>
 
     <h2>静止画（中間フレーム）</h2>
     <img style="width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:4px" src="../assets/stills/A04.webp" alt="A04 異方性ボックス折り返し（Kleinian系） 静止画" width="960" height="600" loading="lazy">

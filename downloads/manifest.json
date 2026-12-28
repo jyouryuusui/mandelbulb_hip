@@ -242,5 +242,30 @@
     "hip_sha256": "c9653fc21767d0d9ae64a27cb1984f61c2dd2942240021794775057b6df74e4f",
     "reference_png_sha256": "d7ecce04697de8258f6ac596c5a79cc86f0b0675c40a86fabde62263cad899f8",
     "exact_png_match": true
+  },
+  "environment_packages": {
+    "GLSL": {
+      "file": "GLSL_Houdini.zip",
+      "bytes": 40830,
+      "examples": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08"
+      ]
+    },
+    "VDB": {
+      "file": "VDB_Houdini.zip",
+      "bytes": 34600,
+      "examples": [
+        "V01",
+        "V02",
+        "V03"
+      ]
+    }
   }
 }

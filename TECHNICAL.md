@@ -133,15 +133,17 @@ C(q;a,b,R)=\|q-a-(b-a)\,\mathrm{clamp}((q-a)\cdot(b-a)/\|b-a\|^2,0,1)\|-R.
 
 ## 8. Volume / OpenVDB / Solaris 実体化検証
 
-`Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB` で実体化を検証しました。
+[VDB の配布作例](vdb.html) は Power 8 の Fog 化、035 の Dense・Fog・SDF 比較、008 のメッシュから SDF への変換の3点です。初期格子は 72³ です。008 の配布版では `Volume Wrangle → Convert Volume → VDB From Polygons (SDF) → Convert VDB` で実体化を検証しました。
 
 - **等値面0の注意点**：外部を 0 とした場をそのまま VDB 化して等値面 0 を抽出すると計算領域の外箱までメッシュ化されます（Power 8 / 218³ で Dense 等値面0は 205,741 面、単純VDB等値面0は外箱込み 548,394 面）。
-- **035（320³・Karma CPU 16サンプル）での開口近傍マスク IoU 比較**：Dense直接等値面 90.06%、Fog VDB 85.81%、SDF直接 83.89%、Fog→SDF→等値面 82.38%。格子化・SDF変換を経るごとに細い稜線や開口が丸まります。
+- **035（320³・Karma CPU 16サンプル）での開口近傍マスク IoU 比較**：Dense直接等値面 90.06%、Fog VDB 85.81%、SDF の Karma 直接描画 83.89%、Fog→SDF→等値面 82.38%。格子化・SDF変換を経るごとに細い稜線や開口が丸まります。
 - **Gaussian再構成の参考検証**：16視点からの再構成で未使用2視点マスク IoU は 97.66% / 97.55% でしたが、細線のにじみとレンダラー間の投影差が残りました。
 
 ---
 
 ## 9. GLSL 8作の距離関数とVDB生成
+
+[共通の HIP・Python と設定手順](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html#glsl) を公開しています。配布版は固定カメラ・1サンプルの軽量 PNG と SDF 書き出し用です。以下は制作時の条件です。
 
 Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 `map(p)` を Fragment Shader（プレビュー動画：960×600 / 24fps / 4サンプル）と Compute Shader（長辺 176 サンプル → 無着色VDB SDF、207,300〜1,441,315面）の両方に利用しました。
 
@@ -170,7 +172,7 @@ Windows / Python 3.12 / ModernGL / OpenGL 4.3 で、共通の距離関数 `map(p
 | 035 VDBメッシュ単発描画 | 960×600 / Karma CPU / EXR | 6.611 秒 |
 
 - 検証環境は Windows / Houdini 22.0.466 Indie のみです。別OS・別バージョン・Apprenticeでの動作は未確認です。
-- 配布HIP 10点は別フォルダ展開後に 96×60・スレッド上限2で第1フレームの再描画を確認しています（計 46.115 秒）。
+- CVEX の配布HIP 10点は別フォルダ展開後に 96×60・スレッド上限2で第1フレームの再描画を確認しています（計 46.115 秒）。
 
 ### 参考文献
 - [Daniel White: The Mandelbulb](https://www.skytopia.com/project/fractal/mandelbulb)
