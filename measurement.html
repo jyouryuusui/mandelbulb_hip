@@ -1,1 +1,78 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>計測と再現性 | Mandelbulb HIP</title><link rel="stylesheet" href="assets/style.css"></head><body><header><nav><a class="brand" href="index.html">MANDELBULB / HOUDINI</a><a class="nav" href="index.html">作品</a><a class="nav" href="learn.html">体験記事</a><a class="nav" href="archive.html">試行アーカイブ</a><a class="nav" href="technical.html">技術解説</a><a class="nav" href="downloads.html">HIP配布</a><a class="nav" href="measurement.html" aria-current="page">計測・再現性</a></nav></header><main><h1>計測と再現性</h1><a class="reading" href="learn.html#prune"><span>体験記事</span><strong>反復を減らすと、どこまで絵が変わる？</strong><em>同じ構図で反復上限を4通り比較　→</em></a><p>掲載作品の制作時に記録した実測値です。制作全体時間ではなく、各実装が記録した描画・出力時間です。直接CVEXとGLSLやAOV付の052では処理が異なり、同じ条件の速度比較ではありません。</p><div class="tablebox"><table><thead><tr><th>作品</th><th>処理系</th><th>フレーム</th><th>合計 秒</th><th>秒/フレーム</th><th>原版MP4サイズ</th></tr></thead><tbody><tr><td><a href="works/002.html">002 The Shear Descent</a></td><td>Houdini / CVEX</td><td>72</td><td>685.355</td><td>9.52</td><td>2.75 MiB</td></tr><tr><td><a href="works/009.html">009 Travertine Weave</a></td><td>Houdini / CVEX</td><td>72</td><td>1018.693</td><td>14.15</td><td>5.90 MiB</td></tr><tr><td><a href="works/010.html">010 The Coiled Sluice</a></td><td>Houdini / CVEX</td><td>72</td><td>671.136</td><td>9.32</td><td>6.33 MiB</td></tr><tr><td><a href="works/017.html">017 The Torsion Forum</a></td><td>Houdini / CVEX</td><td>72</td><td>679.421</td><td>9.44</td><td>5.47 MiB</td></tr><tr><td><a href="works/018.html">018 The Fault of Mirrors</a></td><td>Houdini / CVEX</td><td>72</td><td>400.340</td><td>5.56</td><td>5.73 MiB</td></tr><tr><td><a href="works/019.html">019 The Archive of Ledges</a></td><td>Houdini / CVEX</td><td>72</td><td>610.467</td><td>8.48</td><td>7.18 MiB</td></tr><tr><td><a href="works/033.html">033 Axis Fold</a></td><td>Houdini / CVEX</td><td>72</td><td>2521.462</td><td>35.02</td><td>5.08 MiB</td></tr><tr><td><a href="works/035.html">035 Quaternion Palimpsest</a></td><td>Houdini / CVEX</td><td>72</td><td>881.167</td><td>12.24</td><td>4.98 MiB</td></tr><tr><td><a href="works/043.html">043 Pentagonal Drift</a></td><td>Houdini / CVEX</td><td>72</td><td>5685.181</td><td>78.96</td><td>3.63 MiB</td></tr><tr><td><a href="works/052.html">052 Riven Continuum</a></td><td>Houdini / CVEX</td><td>72</td><td>1695.959</td><td>23.55</td><td>1.96 MiB</td></tr><tr><td><a href="works/A01.html">A01 Alloy</a></td><td>GLSL</td><td>72</td><td>54.078</td><td>0.75</td><td>5.57 MiB</td></tr><tr><td><a href="works/A02.html">A02 Porous Reef</a></td><td>GLSL</td><td>72</td><td>54.270</td><td>0.75</td><td>5.59 MiB</td></tr><tr><td><a href="works/A03.html">A03 Helix</a></td><td>GLSL</td><td>72</td><td>52.030</td><td>0.72</td><td>3.89 MiB</td></tr><tr><td><a href="works/A04.html">A04 Pearl</a></td><td>GLSL</td><td>72</td><td>54.223</td><td>0.75</td><td>2.78 MiB</td></tr><tr><td><a href="works/A05.html">A05 Saffron</a></td><td>GLSL</td><td>72</td><td>51.940</td><td>0.72</td><td>5.34 MiB</td></tr><tr><td><a href="works/A06.html">A06 Verdigris</a></td><td>GLSL</td><td>72</td><td>54.231</td><td>0.75</td><td>6.46 MiB</td></tr><tr><td><a href="works/A07.html">A07 Strata</a></td><td>GLSL</td><td>72</td><td>54.068</td><td>0.75</td><td>9.40 MiB</td></tr><tr><td><a href="works/A08.html">A08 Oculus</a></td><td>GLSL</td><td>72</td><td>53.175</td><td>0.74</td><td>4.78 MiB</td></tr></tbody></table></div><h2>検証範囲</h2><p>元のMP4のSHAをdelivery.jsonと照合し、Web用には768×480、H.264、24fps、72フレームの軽量版へ変換しています。全フレームのデコードを確認し、原版とWeb版のSHAを分けて台帳に記録。CVEXとGLSLの両方について、作品ごとの計測値を掲載しています。052は形状変形の速度0.25倍のフルレンダー・AOV付で、72カメラ姿勢を保持しています。</p><p>元データ・ZIPの監査結果は<a href="downloads.html"><u>HIP配布</u></a>に記載。精度の限界は<a href="technical.html"><u>技術解説</u></a>に記載します。</p></main><footer>Houdini / CVEX・GLSL　·　<a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>計測データ | Mandelbulb / Houdini</title>
+  <meta name="description" content="CVEX 10点・GLSL 8点の72フレーム描画時間と原版MP4サイズの実測一覧。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="index.html">Mandelbulb / Houdini</a>
+      <a class="nav" href="index.html">作例</a>
+      <a class="nav" href="learn.html">パラメータ検証</a>
+      <a class="nav" href="technical.html">技術解説</a>
+      <a class="nav" href="downloads.html">HIP配布</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kicker">Measurements</div>
+    <h1>描画時間と出力サイズの実測一覧</h1>
+    <p class="subtitle">掲載18作の制作時に記録された描画・出力時間（960×600 / 24fps / 72フレーム）です。CVEX直接描画、8種EXR AOVを出力した052、GLSLでは処理内容と品質設定が異なるため、同一条件での処理系ベンチマークではありません。</p>
+
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / 手法</th>
+            <th>処理系</th>
+            <th class="num">フレーム</th>
+            <th class="num">合計（秒）</th>
+            <th class="num">秒 / フレーム</th>
+            <th class="num">原版MP4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="text-link" href="works/002.html">002 剪断ボックスと6段スロット</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">685.36</td><td class="num">9.52</td><td class="num">2.75 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/009.html">009 多解像度Gyroid曲面</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">1018.69</td><td class="num">14.15</td><td class="num">5.90 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/010.html">010 三葉の螺旋シェル</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">671.14</td><td class="num">9.32</td><td class="num">6.33 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/017.html">017 ねじれ再帰立方体</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">679.42</td><td class="num">9.44</td><td class="num">5.47 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/018.html">018 Mandelbox系（箱折り返し＋球反転）</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">400.34</td><td class="num">5.56</td><td class="num">5.73 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/019.html">019 段差地形と周期切欠き</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">610.47</td><td class="num">8.48</td><td class="num">7.18 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/033.html">033 4次球面べき乗（角度変調・反射）</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">2521.46</td><td class="num">35.02</td><td class="num">5.08 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/035.html">035 四元数Julia集合（3D断面）</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">881.17</td><td class="num">12.24</td><td class="num">4.98 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/043.html">043 5次球面べき乗（回転反射面）</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">5685.18</td><td class="num">78.96</td><td class="num">3.63 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/052.html">052 5段周期曲面（時間変形つき・8 AOV）</a></td><td>Houdini / CVEX</td><td class="num">72</td><td class="num">1695.96</td><td class="num">23.55</td><td class="num">1.96 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A01.html">A01 Mandelbox（回転付き箱折り返し）</a></td><td>GLSL</td><td class="num">72</td><td class="num">54.08</td><td class="num">0.75</td><td class="num">5.57 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A02.html">A02 周期セル＋球反転（Inversion）</a></td><td>GLSL</td><td class="num">72</td><td class="num">54.27</td><td class="num">0.75</td><td class="num">5.59 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A03.html">A03 16分割円環 Menger IFS</a></td><td>GLSL</td><td class="num">72</td><td class="num">52.03</td><td class="num">0.72</td><td class="num">3.89 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A04.html">A04 異方性ボックス折り返し（Kleinian系）</a></td><td>GLSL</td><td class="num">72</td><td class="num">54.22</td><td class="num">0.75</td><td class="num">2.78 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A05.html">A05 回転・軸ソート IFS</a></td><td>GLSL</td><td class="num">72</td><td class="num">51.94</td><td class="num">0.72</td><td class="num">5.34 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A06.html">A06 非対称 Power 7（緯度・経度別変調）</a></td><td>GLSL</td><td class="num">72</td><td class="num">54.23</td><td class="num">0.75</td><td class="num">6.46 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A07.html">A07 周期格子 Box IFS</a></td><td>GLSL</td><td class="num">72</td><td class="num">54.07</td><td class="num">0.75</td><td class="num">9.40 MiB</td></tr>
+          <tr><td><a class="text-link" href="works/A08.html">A08 12分割放射状 IFS</a></td><td>GLSL</td><td class="num">72</td><td class="num">53.18</td><td class="num">0.74</td><td class="num">4.78 MiB</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>計測・公開素材の前提</h2>
+    <ul>
+      <li>Web掲載用の動画は原版（960×600）から 768×480 / H.264 / 24fps / 72フレームへ軽量変換しています。</li>
+      <li>052は形状変形の速度のみを0.25倍にして全72フレームを再計算し、8種32bit OpenEXR（計 576 ファイル・約 3.04 GB）を同時出力した実測です。</li>
+      <li>条件を揃えた反復回数・枝刈りの計測結果は <a class="text-link" href="learn.html#prune">パラメータ検証（反復回数と枝刈り）</a> に、配布HIPの再描画テストは <a class="text-link" href="downloads.html">HIP配布</a> に掲載しています。</li>
+    </ul>
+  </main>
+
+  <footer>
+    <span>Houdini 22.0.466 Indie (Windows) 検証記録</span>
+    <span>
+      <a href="archive.html">試作アーカイブ</a> ·
+      <a href="measurement.html">計測データ</a> ·
+      <a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a>
+    </span>
+  </footer>
+</body>
+</html>

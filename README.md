@@ -1,25 +1,29 @@
-# Houdiniで作るマンデルブロ3D
+# Houdiniによる3Dフラクタル描画と実体化の検証
 
-[作品を見る](https://jyouryuusui.github.io/mandelbulb_hip/) · [HIPをダウンロード](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html) · [数式と実装を読む](https://jyouryuusui.github.io/mandelbulb_hip/technical.html)
+[作例一覧](https://jyouryuusui.github.io/mandelbulb_hip/) · [パラメータ検証](https://jyouryuusui.github.io/mandelbulb_hip/learn.html) · [技術解説](https://jyouryuusui.github.io/mandelbulb_hip/technical.html) · [HIP配布](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html)
 
-HoudiniのCVEXで描いた10作品と、GLSLで描いた8作品を、静止画と3秒の動画で紹介しています。初めて試す方は、ノードの構成と参考画像を見比べられる [Power 8 入門サンプル](https://jyouryuusui.github.io/mandelbulb_hip/downloads/Mandelbulb_Power8_reader_sample.zip) から始められます。
+Houdini 22（Windows）を使い、Attribute Wrangle（CVEX）による画素ごとの直接レイマーチ、Volume / OpenVDB によるメッシュ化、GLSL による GPU 探索の3経路を検証した公開ページです。
 
-[体験記事を読む](https://jyouryuusui.github.io/mandelbulb_hip/learn.html)　画角・視点・次数の72通りの描画例と、全10作品の変更箇所を確認できます。平面上の点を選んで反復を追う実験や、AIに変更案を依頼するための入力欄もあります。
+## 公開しているもの
 
-## HIPの開き方
+- **入門用 HIP（標準 Power 8）**：[Mandelbulb_Power8_reader_sample.zip](https://jyouryuusui.github.io/mandelbulb_hip/downloads/Mandelbulb_Power8_reader_sample.zip)（HIP・シーン生成コード・再描画スクリプト・参考PNG）
+- **CVEX 直接レイマーチ作例（10点）**：動画・静止画・距離関数解説・HIP ZIP（`002`〜`052`）
+- **GLSL 探索作例（8点）**：動画・静止画・数式解説（`A01`〜`A08`、HIP配布なし）
+- **パラメータ検証・実測**：Power 8 の72通り比較、CVEX 10作の1行変更ビフォーアフター、反復回数・バウンディング球枝刈りの計測結果
+- **技術解説**：[TECHNICAL.md](TECHNICAL.md) / [Web版](https://jyouryuusui.github.io/mandelbulb_hip/technical.html)
 
-1. [配布ページ](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html) から作品ごとのZIPを保存し、展開してください。
-2. HoudiniでHIPを開き、`/obj/SHADER_CITY` 内の `RAYMARCH_FRACTAL` を確認します。各点が1画素に対応します。
-3. 画像の書き出し方は同梱のREADMEに記載しています。選定10作品には `render_frame.py`、入門サンプルには `rerender_power8.py` が付属します。
+## HIP の使い方
 
-WindowsのHoudini 22.0.466 Indieで検証しました。選定10作品は各第1フレームを96×60で再描画し、Power 8は960×600で参考PNGとの一致を確認しています。別のPC、バージョン、ライセンスでの動作は未検証です。
+1. [HIP配布ページ](https://jyouryuusui.github.io/mandelbulb_hip/downloads.html) から ZIP を保存・展開します。
+2. Houdini で HIP を開き、`/obj/SHADER_CITY`（解像度・カメラパラメータ）と内部の `RAYMARCH_FRACTAL`（VEX距離関数）を確認します。
+3. 同梱の `render_frame.py` を Houdini Command Line Tools から実行すると PNG を書き出せます（`--preview` で 320×200 出力）。
 
-GLSLの8作品（A01〜A08）は画像、動画、[数式の解説](https://jyouryuusui.github.io/mandelbulb_hip/technical.html#sec-29) を掲載しています。HIPやHDAの配布はありません。
+```powershell
+hython render_frame.py <scene.hip> test01.png --frame 1 --preview
+```
 
-## サイトの内容
+## 検証環境
 
-- [試行アーカイブ](https://jyouryuusui.github.io/mandelbulb_hip/archive.html) で57点の試作を検索できます。
-- [計測と再現性](https://jyouryuusui.github.io/mandelbulb_hip/measurement.html) には描画時間と検証条件を掲載しています。
-- [配布ファイル一覧](downloads/manifest.json) にはZIPとHIPのSHA-256を記録しています。
-
-サイトは静的なHTMLで構成しています。手元で閲覧する場合は、フォルダ構成を保ったまま `index.html` を開いてください。
+- Windows / Houdini 22.0.466 Indie（別OS・別バージョン・Apprenticeでの動作は未確認です）
+- 配布ZIPとHIPのSHA-256は [downloads/manifest.json](downloads/manifest.json) に記録しています。
+- 静的HTMLで構成しているため、手元で確認する場合はフォルダ構造を保ったまま `index.html` を開いてください。

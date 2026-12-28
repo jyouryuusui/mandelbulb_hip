@@ -1,10 +1,94 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Torsion Forum | Mandelbulb HIP</title><link rel="stylesheet" href="../assets/style.css"></head><body><header><nav><a class="brand" href="../index.html">MANDELBULB / HOUDINI</a><a class="nav" href="../index.html" aria-current="page">作品</a><a class="nav" href="../learn.html">体験記事</a><a class="nav" href="../archive.html">試行アーカイブ</a><a class="nav" href="../technical.html">技術解説</a><a class="nav" href="../downloads.html">HIP配布</a><a class="nav" href="../measurement.html">計測・再現性</a></nav></header><main><p class="kicker"><a href="../index.html">作品一覧</a> / 017</p><h1>The Torsion Forum</h1><p class="subtitle">ねじれの回廊 · Houdini / CVEX</p><div class="detail"><div><video poster="../assets/stills/017.webp" controls playsinline preload="none" width="960" height="600"><source src="../assets/movies/017.mp4" type="video/mp4"></video><p class="muted">Webプレビュー 768×480 / 24 fps / 72フレーム / 3秒（原版960×600）</p></div><div><h2>設計と実装</h2><p>回転再帰による大きな曲面と、小さな開口が重なる構成。</p><p>レンダー記録：<b>679.42秒</b><br><small>記録された画像生成時間。方式や出力・キャッシュ条件の異なる作例間で、単純な性能評価には使えません。</small></p><a class="button" href="../downloads/017_Mandelbulb_Houdini.zip" download>HIP ZIP 33.8 KiB</a><p><a class="editlink" href="#case-017">この HIP の変更例を見る ↓</a></p><p class="section"><a href="../technical.html#work-017">数式・制作方法 →</a></p><a href="../assets/movies/017.mp4" download>軽量プレビューMP4を保存（435.0 KiB）</a></div></div><article class="recipe" id="case-017" data-frame="1" data-fov="64"><h2>この HIP で試す　ねじれをほどき、通路の奥を見せる</h2>
-<p>第1フレーム　／　Vertical FOV 64°　／　384 × 240</p>
-<div class="pair"><figure><a href="../assets/learn/017-a.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/017-a.webp" alt="017 変更前のねじれ"></a><figcaption>変更前　<b>0.47</b></figcaption></figure>
-<figure><a href="../assets/learn/017-b.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/017-b.webp" alt="017 ねじれを0.08に変更"></a><figcaption>変更後　<b>0.08</b></figcaption></figure></div>
-<p class="what">中央の青い開口部の周りを比べます。波の振れ幅を下げると入口の輪郭が読みやすくなります。奥行きとともに一定の割合で回る項は残しています。</p>
-<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
-<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">float twist=.47*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
-<div class="codehead"><strong>変更後</strong></div><pre><code id="after-017">float twist=.08*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
-<div class="recipefoot"><a href="../downloads/017_Mandelbulb_Houdini.zip" download class="action">017 の HIP を保存 ↓</a>
-<a href="../technical.html#work-017">式を読む →</a><a href="../learn.html?work=017#recipes">ほかの作品でも試す →</a></div></article><h2>静止画</h2><img style="width:100%;max-width:960px;height:auto" src="../assets/stills/017.webp" alt="レンダーの中間フレーム" width="960" height="600" loading="lazy"><h2>HIP 配布データ</h2><p>ZIP：017_Mandelbulb_Houdini.zip / 33.8 KiB</p><p>Houdini 22.0.466 · ZIP展開先を変えて再読み込み・96×60の第1フレームを実描画確認。別PCは未検証。</p><p class="muted" style="overflow-wrap:anywhere">SHA-256: <code>983ddb866d3c76830ae1f10a86fd8ab2759873e0a319a2734d4c0f0953869818</code></p></main><footer>Houdini / CVEX・GLSL　·　<a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>017 ねじれ再帰立方体 | Mandelbulb / Houdini</title>
+  <meta name="description" content="017 ねじれ再帰立方体：Z軸の正弦波ねじれを加えた6段十字切欠きと、可変断面のトンネル開口。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="../index.html">Mandelbulb / Houdini</a>
+      <a class="nav" href="../index.html" aria-current="page">作例</a>
+      <a class="nav" href="../learn.html">パラメータ検証</a>
+      <a class="nav" href="../technical.html">技術解説</a>
+      <a class="nav" href="../downloads.html">HIP配布</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kicker"><a href="../index.html">作例一覧</a> / 017</div>
+    <h1>017 ねじれ再帰立方体</h1>
+    <p class="subtitle">Houdini / CVEX</p>
+
+    <div class="detail">
+      <div>
+        <video poster="../assets/stills/017.webp" controls playsinline preload="none" width="960" height="600">
+          <source src="../assets/movies/017.mp4" type="video/mp4">
+        </video>
+        <p class="muted" style="font-size:12.5px;margin-top:8px">Webプレビュー 768×480 / 24fps / 72フレーム（原版 960×600）</p>
+      </div>
+
+      <div>
+        <p>Z軸の正弦波ねじれを加えた6段十字切欠きと、可変断面のトンネル開口。</p>
+        <dl class="spec-list">
+          <div><dt>処理系</dt><dd>Houdini / CVEX</dd></div>
+          <div><dt>72フレーム描画時間</dt><dd>679.42 秒（9.44 秒/F）</dd></div>
+          <div><dt>プレビューMP4</dt><dd>435.0 KiB</dd></div>
+          <div><dt>配布ZIP</dt><dd>017_Mandelbulb_Houdini.zip（33.8 KiB）</dd></div>
+        </dl>
+        <div class="links">
+          <a class="button primary" href="../downloads/017_Mandelbulb_Houdini.zip" download>HIP ZIP を保存（33.8 KiB）</a>
+          <a class="button" href="../technical.html#work-017">数式解説を読む</a>
+        </div>
+        <p style="margin-top:14px;font-size:13.5px"><a class="text-link" href="../assets/movies/017.mp4" download>軽量プレビューMP4を保存（435.0 KiB）</a></p>
+      </div>
+    </div>
+
+    <section class="recipe-card" id="case-017">
+      <h2>VEX 1行変更テスト：Z軸ねじれの正弦波振幅（0.47 → 0.08）</h2>
+      <p class="muted" style="font-size:13px">Frame 1 / Vertical FOV 64° / 384×240 ／ <code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の VEXpression</p>
+      <div class="pair">
+        <figure>
+          <a href="../assets/learn/017-a.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/017-a.webp" alt="017 変更前"></a>
+          <figcaption>変更前：<b>0.47</b></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/learn/017-b.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/017-b.webp" alt="017 変更後"></a>
+          <figcaption>変更後：<b>0.08</b></figcaption>
+        </figure>
+      </div>
+      <p>ねじれの周期項の振幅を下げると、中央開口部の輪郭と奥の通路が直線的に見通せるようになります。</p>
+      <div class="code-label">変更前</div>
+      <pre><code>float twist=.47*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
+      <div class="code-label">変更後</div>
+      <pre><code>float twist=.08*sin(q.z*1.8)+.12*q.z; q=rZ(q,twist);</code></pre>
+      <div class="links" style="margin-top:12px">
+        <a class="text-link" href="../learn.html?work=017#recipes">パラメータ検証ページで他作例と比較 →</a>
+      </div>
+    </section>
+    <h2>静止画（中間フレーム）</h2>
+    <img style="width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:4px" src="../assets/stills/017.webp" alt="017 ねじれ再帰立方体 静止画" width="960" height="600" loading="lazy">
+
+    <details class="box">
+      <summary>配布データ詳細（017_B_enclosed_960_v2.hip）</summary>
+      <p style="font-size:13.5px;margin-bottom:6px">検証環境：Windows / Houdini 22.0.466 Indie（96×60 第1フレーム再描画確認済み・別環境未確認）</p>
+      <p class="muted" style="font-size:12.5px;margin:0;overflow-wrap:anywhere">ZIP SHA-256: <code>983ddb866d3c76830ae1f10a86fd8ab2759873e0a319a2734d4c0f0953869818</code></p>
+    </details>
+    <div class="aux-links" style="justify-content:space-between">
+      <a href="010.html">← 010 三葉の螺旋シェル</a> <a href="../index.html">作例一覧へ</a> <a href="018.html">018 Mandelbox系（箱折り返し＋球反転） →</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Houdini 22.0.466 Indie (Windows) 検証記録</span>
+    <span>
+      <a href="../archive.html">試作アーカイブ</a> ·
+      <a href="../measurement.html">計測データ</a> ·
+      <a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a>
+    </span>
+  </footer>
+</body>
+</html>

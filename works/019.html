@@ -1,10 +1,94 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Archive of Ledges | Mandelbulb HIP</title><link rel="stylesheet" href="../assets/style.css"></head><body><header><nav><a class="brand" href="../index.html">MANDELBULB / HOUDINI</a><a class="nav" href="../index.html" aria-current="page">作品</a><a class="nav" href="../learn.html">体験記事</a><a class="nav" href="../archive.html">試行アーカイブ</a><a class="nav" href="../technical.html">技術解説</a><a class="nav" href="../downloads.html">HIP配布</a><a class="nav" href="../measurement.html">計測・再現性</a></nav></header><main><p class="kicker"><a href="../index.html">作品一覧</a> / 019</p><h1>The Archive of Ledges</h1><p class="subtitle">断面の回廊 · Houdini / CVEX</p><div class="detail"><div><video poster="../assets/stills/019.webp" controls playsinline preload="none" width="960" height="600"><source src="../assets/movies/019.mp4" type="video/mp4"></video><p class="muted">Webプレビュー 768×480 / 24 fps / 72フレーム / 3秒（原版960×600）</p></div><div><h2>設計と実装</h2><p>自己相似の層と開口の断面を読ませる構図。</p><p>レンダー記録：<b>610.47秒</b><br><small>記録された画像生成時間。方式や出力・キャッシュ条件の異なる作例間で、単純な性能評価には使えません。</small></p><a class="button" href="../downloads/019_Mandelbulb_Houdini.zip" download>HIP ZIP 33.8 KiB</a><p><a class="editlink" href="#case-019">この HIP の変更例を見る ↓</a></p><p class="section"><a href="../technical.html#work-019">数式・制作方法 →</a></p><a href="../assets/movies/019.mp4" download>軽量プレビューMP4を保存（662.6 KiB）</a></div></div><article class="recipe" id="case-019" data-frame="1" data-fov="61"><h2>この HIP で試す　谷底をなだらかにする</h2>
-<p>第1フレーム　／　Vertical FOV 61°　／　384 × 240</p>
-<div class="pair"><figure><a href="../assets/learn/019-a.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/019-a.webp" alt="019 変更前の谷の起伏"></a><figcaption>変更前　<b>0.22</b></figcaption></figure>
-<figure><a href="../assets/learn/019-b.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/019-b.webp" alt="019 谷の起伏を0.03に変更"></a><figcaption>変更後　<b>0.03</b></figcaption></figure></div>
-<p class="what">右側の明るい足場をたどると、段差の流れが変わります。奥行きに応じて座標を上下させる幅だけを小さくしました。0 にしても、階段状に高さを切り替える floor の働きは残ります。</p>
-<p class="where"><code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の <b>VEXpression</b> で下の行を探し、作業用コピーでその1行を置き換えます。</p>
-<div class="codehead"><strong>VEX の変更箇所　変更前</strong></div><pre><code class="original">vector q=p; q.y+=.22*sin(p.z*1.43)+.12*p.x;</code></pre>
-<div class="codehead"><strong>変更後</strong></div><pre><code id="after-019">vector q=p; q.y+=.03*sin(p.z*1.43)+.12*p.x;</code></pre>
-<div class="recipefoot"><a href="../downloads/019_Mandelbulb_Houdini.zip" download class="action">019 の HIP を保存 ↓</a>
-<a href="../technical.html#work-019">式を読む →</a><a href="../learn.html?work=019#recipes">ほかの作品でも試す →</a></div></article><h2>静止画</h2><img style="width:100%;max-width:960px;height:auto" src="../assets/stills/019.webp" alt="レンダーの中間フレーム" width="960" height="600" loading="lazy"><h2>HIP 配布データ</h2><p>ZIP：019_Mandelbulb_Houdini.zip / 33.8 KiB</p><p>Houdini 22.0.466 · ZIP展開先を変えて再読み込み・96×60の第1フレームを実描画確認。別PCは未検証。</p><p class="muted" style="overflow-wrap:anywhere">SHA-256: <code>d8d85e06597148d479436bcf911569235c27024aae70c149cf7c0b96b932f031</code></p></main><footer>Houdini / CVEX・GLSL　·　<a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>019 段差地形と周期切欠き | Mandelbulb / Houdini</title>
+  <meta name="description" content="019 段差地形と周期切欠き：floor関数による階段状の谷と、6段の異方性周期構造の組み合わせ。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="../index.html">Mandelbulb / Houdini</a>
+      <a class="nav" href="../index.html" aria-current="page">作例</a>
+      <a class="nav" href="../learn.html">パラメータ検証</a>
+      <a class="nav" href="../technical.html">技術解説</a>
+      <a class="nav" href="../downloads.html">HIP配布</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kicker"><a href="../index.html">作例一覧</a> / 019</div>
+    <h1>019 段差地形と周期切欠き</h1>
+    <p class="subtitle">Houdini / CVEX</p>
+
+    <div class="detail">
+      <div>
+        <video poster="../assets/stills/019.webp" controls playsinline preload="none" width="960" height="600">
+          <source src="../assets/movies/019.mp4" type="video/mp4">
+        </video>
+        <p class="muted" style="font-size:12.5px;margin-top:8px">Webプレビュー 768×480 / 24fps / 72フレーム（原版 960×600）</p>
+      </div>
+
+      <div>
+        <p>floor関数による階段状の谷と、6段の異方性周期構造の組み合わせ。</p>
+        <dl class="spec-list">
+          <div><dt>処理系</dt><dd>Houdini / CVEX</dd></div>
+          <div><dt>72フレーム描画時間</dt><dd>610.47 秒（8.48 秒/F）</dd></div>
+          <div><dt>プレビューMP4</dt><dd>662.6 KiB</dd></div>
+          <div><dt>配布ZIP</dt><dd>019_Mandelbulb_Houdini.zip（33.8 KiB）</dd></div>
+        </dl>
+        <div class="links">
+          <a class="button primary" href="../downloads/019_Mandelbulb_Houdini.zip" download>HIP ZIP を保存（33.8 KiB）</a>
+          <a class="button" href="../technical.html#work-019">数式解説を読む</a>
+        </div>
+        <p style="margin-top:14px;font-size:13.5px"><a class="text-link" href="../assets/movies/019.mp4" download>軽量プレビューMP4を保存（662.6 KiB）</a></p>
+      </div>
+    </div>
+
+    <section class="recipe-card" id="case-019">
+      <h2>VEX 1行変更テスト：Y座標のZ依存うねり振幅（0.22 → 0.03）</h2>
+      <p class="muted" style="font-size:13px">Frame 1 / Vertical FOV 61° / 384×240 ／ <code>/obj/SHADER_CITY/RAYMARCH_FRACTAL</code> の VEXpression</p>
+      <div class="pair">
+        <figure>
+          <a href="../assets/learn/019-a.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/019-a.webp" alt="019 変更前"></a>
+          <figcaption>変更前：<b>0.22</b></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/learn/019-b.webp"><img width="384" height="240" loading="lazy" src="../assets/learn/019-b.webp" alt="019 変更後"></a>
+          <figcaption>変更後：<b>0.03</b></figcaption>
+        </figure>
+      </div>
+      <p>奥行きに応じた上下変位の振幅を抑えると段差地形が平坦になります（floor による階段構造自体は残ります）。</p>
+      <div class="code-label">変更前</div>
+      <pre><code>vector q=p; q.y+=.22*sin(p.z*1.43)+.12*p.x;</code></pre>
+      <div class="code-label">変更後</div>
+      <pre><code>vector q=p; q.y+=.03*sin(p.z*1.43)+.12*p.x;</code></pre>
+      <div class="links" style="margin-top:12px">
+        <a class="text-link" href="../learn.html?work=019#recipes">パラメータ検証ページで他作例と比較 →</a>
+      </div>
+    </section>
+    <h2>静止画（中間フレーム）</h2>
+    <img style="width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:4px" src="../assets/stills/019.webp" alt="019 段差地形と周期切欠き 静止画" width="960" height="600" loading="lazy">
+
+    <details class="box">
+      <summary>配布データ詳細（019_B_enclosed_960_v2.hip）</summary>
+      <p style="font-size:13.5px;margin-bottom:6px">検証環境：Windows / Houdini 22.0.466 Indie（96×60 第1フレーム再描画確認済み・別環境未確認）</p>
+      <p class="muted" style="font-size:12.5px;margin:0;overflow-wrap:anywhere">ZIP SHA-256: <code>d8d85e06597148d479436bcf911569235c27024aae70c149cf7c0b96b932f031</code></p>
+    </details>
+    <div class="aux-links" style="justify-content:space-between">
+      <a href="018.html">← 018 Mandelbox系（箱折り返し＋球反転）</a> <a href="../index.html">作例一覧へ</a> <a href="033.html">033 4次球面べき乗（角度変調・反射） →</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Houdini 22.0.466 Indie (Windows) 検証記録</span>
+    <span>
+      <a href="../archive.html">試作アーカイブ</a> ·
+      <a href="../measurement.html">計測データ</a> ·
+      <a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a>
+    </span>
+  </footer>
+</body>
+</html>

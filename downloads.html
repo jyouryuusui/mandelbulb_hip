@@ -1,10 +1,159 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIP配布 | Mandelbulb HIP</title><link rel="stylesheet" href="assets/style.css"></head><body><header><nav><a class="brand" href="index.html">MANDELBULB / HOUDINI</a><a class="nav" href="index.html">作品</a><a class="nav" href="learn.html">体験記事</a><a class="nav" href="archive.html">試行アーカイブ</a><a class="nav" href="technical.html">技術解説</a><a class="nav" href="downloads.html" aria-current="page">HIP配布</a><a class="nav" href="measurement.html">計測・再現性</a></nav></header><main><h1>HIPのダウンロード</h1><a class="reading" href="learn.html#start"><span>体験記事</span><strong>HIP を開いたら、どこを触る？</strong><em>画角を変えて、最初の PNG を書き出す手順　→</em></a>
-<p>HoudiniのCVEXで描いた10作品と、入門用のPower 8サンプルを配布しています。ZIPを展開し、同梱のREADMEに沿ってHIPを開いてください。</p>
-<div class="notice">動作確認環境はWindowsのHoudini 22.0.466 Indieです。別のPC、バージョン、ライセンスでの動作は未検証です。</div>
-<h2 id="power8">入門用サンプル　Power 8</h2><p>標準的なマンデルバルブの形を描くところから試せます。HIPに加え、シーンを組み立てるコード、画像を書き出すスクリプト、参考画像を同梱しました。960×600での再描画に3.201秒かかり、参考PNGとSHA-256が一致しました。</p>
-<a class="button" href="downloads/Mandelbulb_Power8_reader_sample.zip" download>Power 8 のZIPを保存（318.5 KiB）</a><p class="muted" style="overflow-wrap:anywhere">SHA-256 <code>5c2a355fd5c0ffdafc1b5653341bf93c4d17d94d552d0ea233242969182dc60a</code></p>
-<h2 id="cvex">CVEX作品のHIP</h2><p>10作品のZIPは合計303.6 KiBです。各ZIPにHIP、日本語README、PNGを書き出すためのPythonスクリプトが入っています。動画、EXR連番、キャッシュは含みません。</p>
-<div class="tablebox"><table><thead><tr><th>作品</th><th>ファイル</th><th>サイズ</th><th>SHA-256</th></tr></thead><tbody><tr><td><a href="works/002.html">002 The Shear Descent</a><br><a class="editlink" href="learn.html?work=002#recipes">壁の傾きを試す →</a></td><td><a href="downloads/002_Mandelbulb_Houdini.zip" download aria-label="002 The Shear Descent のZIPを保存">ZIPを保存</a></td><td>26.2 KiB</td><td><code>f76444533fcfd106707b06012fdb511a811742847fb99515c397f1645ab8439a</code></td></tr><tr><td><a href="works/009.html">009 Travertine Weave</a><br><a class="editlink" href="learn.html?work=009#recipes">膜の厚みを試す →</a></td><td><a href="downloads/009_Mandelbulb_Houdini.zip" download aria-label="009 Travertine Weave のZIPを保存">ZIPを保存</a></td><td>33.2 KiB</td><td><code>4f305942106f719f87260f13c659e34920056fd01a375423280f259a691af12b</code></td></tr><tr><td><a href="works/010.html">010 The Coiled Sluice</a><br><a class="editlink" href="learn.html?work=010#recipes">らせんを試す →</a></td><td><a href="downloads/010_Mandelbulb_Houdini.zip" download aria-label="010 The Coiled Sluice のZIPを保存">ZIPを保存</a></td><td>24.6 KiB</td><td><code>4a7ce1592bbc44409bb24ecc3c963818101a7127938267ebc81d166d476395dd</code></td></tr><tr><td><a href="works/017.html">017 The Torsion Forum</a><br><a class="editlink" href="learn.html?work=017#recipes">ねじれを試す →</a></td><td><a href="downloads/017_Mandelbulb_Houdini.zip" download aria-label="017 The Torsion Forum のZIPを保存">ZIPを保存</a></td><td>33.8 KiB</td><td><code>983ddb866d3c76830ae1f10a86fd8ab2759873e0a319a2734d4c0f0953869818</code></td></tr><tr><td><a href="works/018.html">018 The Fault of Mirrors</a><br><a class="editlink" href="learn.html?work=018#recipes">折り返しを試す →</a></td><td><a href="downloads/018_Mandelbulb_Houdini.zip" download aria-label="018 The Fault of Mirrors のZIPを保存">ZIPを保存</a></td><td>25.3 KiB</td><td><code>3a20c39b8dde04a1fa93025527a4795d56c5d2db58653035de754126fd31aa24</code></td></tr><tr><td><a href="works/019.html">019 The Archive of Ledges</a><br><a class="editlink" href="learn.html?work=019#recipes">谷の起伏を試す →</a></td><td><a href="downloads/019_Mandelbulb_Houdini.zip" download aria-label="019 The Archive of Ledges のZIPを保存">ZIPを保存</a></td><td>33.8 KiB</td><td><code>d8d85e06597148d479436bcf911569235c27024aae70c149cf7c0b96b932f031</code></td></tr><tr><td><a href="works/033.html">033 Axis Fold</a><br><a class="editlink" href="learn.html?work=033#recipes">回転を試す →</a></td><td><a href="downloads/033_Mandelbulb_Houdini.zip" download aria-label="033 Axis Fold のZIPを保存">ZIPを保存</a></td><td>25.1 KiB</td><td><code>4b0c8f77a546da84bad8e4f472fe62b0e2e59f42f7dc712f54a778adfc135913</code></td></tr><tr><td><a href="works/035.html">035 Quaternion Palimpsest</a><br><a class="editlink" href="learn.html?work=035#recipes">断面を試す →</a></td><td><a href="downloads/035_Mandelbulb_Houdini.zip" download aria-label="035 Quaternion Palimpsest のZIPを保存">ZIPを保存</a></td><td>32.8 KiB</td><td><code>cd04ebcb6161adb2a0f8ed790e4dd502e2542a64f93309ab974854e9958bfb9d</code></td></tr><tr><td><a href="works/043.html">043 Pentagonal Drift</a><br><a class="editlink" href="learn.html?work=043#recipes">次数を試す →</a></td><td><a href="downloads/043_Mandelbulb_Houdini.zip" download aria-label="043 Pentagonal Drift のZIPを保存">ZIPを保存</a></td><td>33.3 KiB</td><td><code>d978dbc9134ef86da215dc8c97afc930b8d71b816098f10178af985bdcf51014</code></td></tr><tr><td><a href="works/052.html">052 Riven Continuum</a><br><a class="editlink" href="learn.html?work=052#recipes">変形の強さを試す →</a></td><td><a href="downloads/052_Mandelbulb_Houdini.zip" download aria-label="052 Riven Continuum のZIPを保存">ZIPを保存</a></td><td>35.6 KiB</td><td><code>17e2363a941c1bb650d014eeba84cd98e7f4699ed531800451baf923a7e9fe94</code></td></tr></tbody></table></div>
-<p class="muted"><a href="downloads/manifest.json"><u>ファイル一覧と検証記録（JSON）</u></a>　·　<a href="index.html#glsl"><u>GLSLの8作品</u></a>は画像と動画のみの公開です。</p>
-<h2>画像を書き出すには</h2><ol><li>作品ごとのZIPを展開し、HoudiniでHIPを開きます。</li><li><code>/obj/SHADER_CITY</code> の中で、1画素に1点を割り当てたノードと、色を計算する <code>RAYMARCH_FRACTAL</code> を確認します。</li><li>同梱のREADMEにあるコマンドで、まず第1フレームをPNGに書き出してください。選定10作品では <code>--preview</code> を付けると320×200で試せます。</li></ol>
-<h2>再描画テスト</h2><p>公開用の10作品をそれぞれ別のフォルダに展開し、同梱スクリプトのプレビュー解像度を96×60に変更して、第1フレームを描画しました。10作品すべてで、保存時のパスと作成者情報を整理する前の検証画像とSHA-256が一致しました。処理スレッドの上限は2、合計時間は46.115秒です。</p><img style="max-width:640px;width:100%;height:auto" src="assets/technical/hip_smoke_comparison.jpg" alt="10件の低解像度実描画と本番第1フレームの縮小比較" loading="lazy"><p class="muted">左が96×60で再描画した画像、右が本番の第1フレームを縮小した画像です。</p></main><footer>Houdini / CVEX・GLSL　·　<a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HIP配布 | Mandelbulb / Houdini</title>
+  <meta name="description" content="Houdini 22用 3DフラクタルCVEXシーン（入門Power 8および作例10点）のZIP配布と書き出し手順。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="index.html">Mandelbulb / Houdini</a>
+      <a class="nav" href="index.html">作例</a>
+      <a class="nav" href="learn.html">パラメータ検証</a>
+      <a class="nav" href="technical.html">技術解説</a>
+      <a class="nav" href="downloads.html" aria-current="page">HIP配布</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="kicker">Downloads</div>
+    <h1>HIPファイルの配布</h1>
+    <p class="subtitle">標準Power 8の入門シーンと、CVEX直接レイマーチ作例10点のZIPを配布しています。各ZIPにはHIP本体、簡単な説明書、PNG書き出し用Pythonスクリプトを同梱しています（動画・EXR・キャッシュは含みません）。</p>
+    <div class="notice">検証環境は Windows / Houdini 22.0.466 Indie です。他環境・別バージョン・Apprentice 等での動作は未確認です。</div>
+
+    <h2 id="power8">入門用サンプル（標準 Power 8）</h2>
+    <p>Y極軸の標準Power 8 Mandelbulbを描く <code>01_Power8.hip</code>、シーン生成コード、再描画スクリプト、参考PNGを同梱しています。検証環境での960×600再描画は 3.201 秒で、参考PNGとSHA-256が一致することを確認しています。</p>
+    <div class="links">
+      <a class="button primary" href="downloads/Mandelbulb_Power8_reader_sample.zip" download>Power 8 ZIP を保存（318.5 KiB）</a>
+      <a class="button" href="learn.html#try">パラメータ比較を見る</a>
+    </div>
+
+    <h2 id="cvex">CVEX 作例 HIP（10点・計 303.6 KiB）</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / 手法</th>
+            <th class="num">サイズ</th>
+            <th>ダウンロード</th>
+            <th>1行変更テスト</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="text-link" href="works/002.html">002 剪断ボックスと6段スロット</a></td>
+            <td class="num">26.2 KiB</td>
+            <td><a class="text-link" href="downloads/002_Mandelbulb_Houdini.zip" download>002_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=002#recipes">剪断係数（0.21 → −0.35）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/009.html">009 多解像度Gyroid曲面</a></td>
+            <td class="num">33.2 KiB</td>
+            <td><a class="text-link" href="downloads/009_Mandelbulb_Houdini.zip" download>009_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=009#recipes">膜幅（0.46 → 0.24）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/010.html">010 三葉の螺旋シェル</a></td>
+            <td class="num">24.6 KiB</td>
+            <td><a class="text-link" href="downloads/010_Mandelbulb_Houdini.zip" download>010_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=010#recipes">回転係数（1.35 → −0.8）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/017.html">017 ねじれ再帰立方体</a></td>
+            <td class="num">33.8 KiB</td>
+            <td><a class="text-link" href="downloads/017_Mandelbulb_Houdini.zip" download>017_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=017#recipes">ねじれ振幅（0.47 → 0.08）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/018.html">018 Mandelbox系（箱折り返し＋球反転）</a></td>
+            <td class="num">25.3 KiB</td>
+            <td><a class="text-link" href="downloads/018_Mandelbulb_Houdini.zip" download>018_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=018#recipes">反復回転角（0.065 → 0.16）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/019.html">019 段差地形と周期切欠き</a></td>
+            <td class="num">33.8 KiB</td>
+            <td><a class="text-link" href="downloads/019_Mandelbulb_Houdini.zip" download>019_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=019#recipes">谷のうねり（0.22 → 0.03）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/033.html">033 4次球面べき乗（角度変調・反射）</a></td>
+            <td class="num">25.1 KiB</td>
+            <td><a class="text-link" href="downloads/033_Mandelbulb_Houdini.zip" download>033_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=033#recipes">X軸回転角（0.39 → 0.09）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/035.html">035 四元数Julia集合（3D断面）</a></td>
+            <td class="num">32.8 KiB</td>
+            <td><a class="text-link" href="downloads/035_Mandelbulb_Houdini.zip" download>035_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=035#recipes">4次元切片 w（0.11 → 0.32）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/043.html">043 5次球面べき乗（回転反射面）</a></td>
+            <td class="num">33.3 KiB</td>
+            <td><a class="text-link" href="downloads/043_Mandelbulb_Houdini.zip" download>043_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=043#recipes">次数 k（5 → 6）</a></td>
+          </tr>
+          <tr>
+            <td><a class="text-link" href="works/052.html">052 5段周期曲面（時間変形つき）</a></td>
+            <td class="num">35.6 KiB</td>
+            <td><a class="text-link" href="downloads/052_Mandelbulb_Houdini.zip" download>052_Mandelbulb_Houdini.zip</a></td>
+            <td><a href="learn.html?work=052#recipes">変形強度（1 → 0 / F72）</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">GLSLの8作（<a class="text-link" href="index.html#glsl">A01〜A08</a>）は動画・静止画と数式解説のみの公開です。</p>
+
+    <details class="box">
+      <summary>SHA-256 チェックサム一覧（manifest.json と同一）</summary>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>ファイル</th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td><code>Mandelbulb_Power8_reader_sample.zip</code></td><td><code>5c2a355fd5c0ffdafc1b5653341bf93c4d17d94d552d0ea233242969182dc60a</code></td></tr>
+            <tr><td><code>002_Mandelbulb_Houdini.zip</code></td><td><code>f76444533fcfd106707b06012fdb511a811742847fb99515c397f1645ab8439a</code></td></tr>
+            <tr><td><code>009_Mandelbulb_Houdini.zip</code></td><td><code>4f305942106f719f87260f13c659e34920056fd01a375423280f259a691af12b</code></td></tr>
+            <tr><td><code>010_Mandelbulb_Houdini.zip</code></td><td><code>4a7ce1592bbc44409bb24ecc3c963818101a7127938267ebc81d166d476395dd</code></td></tr>
+            <tr><td><code>017_Mandelbulb_Houdini.zip</code></td><td><code>983ddb866d3c76830ae1f10a86fd8ab2759873e0a319a2734d4c0f0953869818</code></td></tr>
+            <tr><td><code>018_Mandelbulb_Houdini.zip</code></td><td><code>3a20c39b8dde04a1fa93025527a4795d56c5d2db58653035de754126fd31aa24</code></td></tr>
+            <tr><td><code>019_Mandelbulb_Houdini.zip</code></td><td><code>d8d85e06597148d479436bcf911569235c27024aae70c149cf7c0b96b932f031</code></td></tr>
+            <tr><td><code>033_Mandelbulb_Houdini.zip</code></td><td><code>4b0c8f77a546da84bad8e4f472fe62b0e2e59f42f7dc712f54a778adfc135913</code></td></tr>
+            <tr><td><code>035_Mandelbulb_Houdini.zip</code></td><td><code>cd04ebcb6161adb2a0f8ed790e4dd502e2542a64f93309ab974854e9958bfb9d</code></td></tr>
+            <tr><td><code>043_Mandelbulb_Houdini.zip</code></td><td><code>d978dbc9134ef86da215dc8c97afc930b8d71b816098f10178af985bdcf51014</code></td></tr>
+            <tr><td><code>052_Mandelbulb_Houdini.zip</code></td><td><code>17e2363a941c1bb650d014eeba84cd98e7f4699ed531800451baf923a7e9fe94</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted"><a class="text-link" href="downloads/manifest.json">downloads/manifest.json</a> にHIP本体および再描画確認用PNGのハッシュも記録しています。</p>
+    </details>
+
+    <h2>PNG 書き出し手順</h2>
+    <ol>
+      <li>ZIPを展開し、HoudiniでHIPを開きます（作業前に別名保存を推奨します）。</li>
+      <li><code>/obj/SHADER_CITY</code> 内の <code>PIXEL_POINT_LATTICE</code>（画素格子）と <code>RAYMARCH_FRACTAL</code>（VEX距離関数・シェーダー）を確認します。親ノードに解像度・画角・カメラ位置パラメータがあります。</li>
+      <li>Houdini Command Line Tools で展開先フォルダへ移動し、同梱の <a class="text-link" href="downloads/render_frame.py" download>render_frame.py</a> で1フレーム目を書き出します。<code>--preview</code> を付けるとHIPを書き換えずに 320×200 で出力できます。</li>
+    </ol>
+    <pre style="background:#0a0d11;border:1px solid var(--line);border-radius:5px;padding:12px 16px;overflow-x:auto"><code>hython render_frame.py &lt;scene.hip&gt; test01.png --frame 1 --preview</code></pre>
+
+    <h2>公開前の再描画確認</h2>
+    <p>公開用ZIPの10点をそれぞれ別ディレクトリに展開し、96×60解像度・スレッド上限2で第1フレームを再描画しました（合計 46.115 秒）。10点ともエラーなく出力でき、クリーンアップ前の基準画像とSHA-256が一致することを確認しています。</p>
+    <figure style="margin:16px 0;max-width:640px">
+      <img style="width:100%;height:auto;border:1px solid var(--line);border-radius:4px" src="assets/technical/hip_smoke_comparison.jpg" alt="10点の96×60再描画（左）と本番第1フレーム縮小版（右）の比較" loading="lazy">
+      <figcaption style="font-size:12.5px;color:var(--muted);margin-top:6px">左：公開ZIP展開後の96×60再描画 ／ 右：本番第1フレームの縮小画像</figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    <span>Houdini 22.0.466 Indie (Windows) 検証記録</span>
+    <span>
+      <a href="archive.html">試作アーカイブ</a> ·
+      <a href="measurement.html">計測データ</a> ·
+      <a href="https://github.com/jyouryuusui/mandelbulb_hip">GitHub</a>
+    </span>
+  </footer>
+</body>
+</html>
