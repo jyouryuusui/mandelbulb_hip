@@ -307,7 +307,7 @@ Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE)
       <div class="tablebox">
         <table>
           <thead>
-            <tr><th>035 OpenVDB 生成方式</th><th class="num">ボクセル幅</th><th class="num">アクティブ数 / メモリ</th><th class="num">生成時間</th><th class="num">ポリゴン数</th><th class="num">CVEX前景 IoU</th></tr>
+            <tr><th>035 OpenVDB 生成方式</th><th class="num">ボクセル幅</th><th class="num">アクティブ数 / 生成時RAM</th><th class="num">生成時間</th><th class="num">ポリゴン数</th><th class="num">CVEX前景 IoU</th></tr>
           </thead>
           <tbody>
             <tr><td>1. 一様 320³ 二値Fog → SDF → Mesh</td><td class="num">0.0106</td><td class="num">1.18M / 9.7 MiB</td><td class="num">0.36 秒</td><td class="num">33.4万</td><td class="num">95.02%</td></tr>
@@ -350,7 +350,7 @@ Stage 3 (vs=0.002): VDB → VDB Activate (from S2) → Volume Wrangle (連続DE)
             <tr><td>CVEX 10作 動画（72F）</td><td>960×600 / 24fps（<a href="measurement.html">全件一覧</a>）</td><td class="num">400.34 〜 5,685.18 秒</td></tr>
             <tr><td>052 0.25倍変形＋8 AOV（72F）</td><td>960×600 / 576 EXR 書出込み</td><td class="num">1,695.96 秒</td></tr>
             <tr><td>GLSL 8作 動画（72F）</td><td>960×600 / 24fps / 4サンプル</td><td class="num">51.94 〜 54.27 秒</td></tr>
-            <tr><td>035 3段ナローバンド OpenVDB 生成</td><td>vs=0.002（実効 1204×996×887）</td><td class="num">2.36 秒（600 MiB）</td></tr>
+            <tr><td>035 3段ナローバンド OpenVDB 生成</td><td>vs=0.002（実効 1204×996×887）</td><td class="num">2.36 秒（RAM 600 MiB）</td></tr>
             <tr><td>035 同 OpenVDB メッシュ Karma描画</td><td>640×400 / Karma CPU 32 spp</td><td class="num">37.74 秒</td></tr>
           </tbody>
         </table>

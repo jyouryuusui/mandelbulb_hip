@@ -149,8 +149,8 @@
     </section>
 
     <h2 id="vdb">OpenVDB ナローバンド実体化環境（V01〜V03）</h2>
-    <p>連続距離推定値（DE/SDF）を <code>Volume Wrangle</code> で直接 OpenVDB level set に書き込み、3段階のナローバンド細分化を行う3本の HIP、VEX ソース、<code>.vdb</code> 書き出し用 Python を同梱しています。外部 Python 環境なしで Houdini 単体で開けます。</p>
-    <div class="links"><a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB 共通 ZIP（35.6 KiB）</a><a class="button" href="vdb.html">3作の高精細比較を見る</a></div>
+    <p>連続距離推定値（DE/SDF）を <code>Volume Wrangle</code> で直接 OpenVDB level set に書き込み、3段階のナローバンド細分化を行う3本の HIP（各約 70 KiB・キャッシュなし）、VEX ソース、<code>.vdb</code> 書き出し用 Python を同梱しています。外部 Python 環境なしで Houdini 単体で開けます。</p>
+    <div class="links"><a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB 共通 ZIP（35.8 KiB）</a><a class="button" href="vdb.html">3作の高精細比較を見る</a></div>
     <section class="recipe-card">
       <h3>1. 形と解像度を確認する</h3>
       <p>展開した <code>VDB</code> フォルダで各 <code>.hiplc</code> を開き、<code>/obj</code> 内のノードに入って黄色の <b>CTRL</b> を選択します。初期値の <code>fine_voxelsize</code> は軽快に開ける <code>0.004</code> で、より精細にする場合は <code>0.003</code> や <code>0.002</code> に下げます。</p>

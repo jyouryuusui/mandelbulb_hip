@@ -23,11 +23,11 @@
     <h1>OpenVDB ナローバンド実体化（V01〜V03）</h1>
     <p class="subtitle">Houdini の Volume Wrangle は Native Volume にも OpenVDB にも共通で動作します。フラクタル実体化の品質を決めるのは、0/1 の二値密度ではなく<strong>連続な距離推定値（DE/SDF）を直接評価すること</strong>と、OpenVDB のスパース構造で<strong>表面近傍（ナローバンド）だけを多段細分化すること</strong>です。</p>
     <div class="links">
-      <a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB サンプル ZIP（35.6 KiB）</a>
+      <a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB サンプル ZIP（35.8 KiB）</a>
       <a class="button" href="downloads.html#vdb">開き方・.vdb 書き出し手順</a>
       <a class="button" href="technical.html#sec-26">詳細検証・IoU計測へ</a>
     </div>
-    <p class="muted">3作とも <code>VDB (level set)</code> → <code>VDB Activate</code> → <code>Volume Wrangle</code> を3段階（<code>vs = 0.028 → 0.009 → fine_voxelsize</code>）で組み、表面近傍以外を逐次非アクティブ化しています。下の画像はすべて <code>fine_voxelsize = 0.003</code>、Karma CPU 32サンプルで描画した結果です（配布HIPの初期値は軽快に開ける <code>0.004</code> に設定）。</p>
+    <p class="muted">配布 HIP は各約 70 KiB（キャッシュは一切含みません）。3作とも <code>VDB (level set)</code> → <code>VDB Activate</code> → <code>Volume Wrangle</code> を3段階（<code>vs = 0.028 → 0.009 → fine_voxelsize</code>）で組み、表面近傍以外を逐次非アクティブ化しています。下の画像はすべて <code>fine_voxelsize = 0.003</code>、Karma CPU 32サンプルで描画した結果で、各キャプションの RAM は Houdini 上での VDB 生成時メモリ使用量です（配布HIPの初期値は軽快に開ける <code>0.004</code> に設定）。</p>
 
     <div class="links">
       <a class="button" href="#V01">V01 Power 8 / 5</a>
@@ -42,11 +42,11 @@
       <div class="pair">
         <figure>
           <a href="assets/examples/V01-0.webp"><img src="assets/examples/V01-0.webp" width="768" height="480" loading="lazy" alt="V01 Power 8 OpenVDB (vs=0.003)"></a>
-          <figcaption>Power 8 ／ <b>733×719×725</b>（276.9 MiB / 7.36秒 / 1,479万面）</figcaption>
+          <figcaption>Power 8 ／ <b>733×719×725</b>（RAM 276.9 MiB / 7.36秒 / 1,479万面）</figcaption>
         </figure>
         <figure>
           <a href="assets/examples/V01-edit.webp"><img src="assets/examples/V01-edit.webp" width="768" height="480" loading="lazy" alt="V01 Power 5 OpenVDB (vs=0.003)"></a>
-          <figcaption>Power 5 ／ <b>623×623×709</b>（278.8 MiB / 6.91秒 / 1,555万面）</figcaption>
+          <figcaption>Power 5 ／ <b>623×623×709</b>（RAM 278.8 MiB / 6.91秒 / 1,555万面）</figcaption>
         </figure>
       </div>
       <p>従来の「二値 0/1 密度 → Fog VDB」と異なり、各反復で導関数近似 <code>dr</code> を更新して連続な距離推定値 <code>0.5 * log(r) * r / dr</code> を直接レベルセットへ書き込みます。<code>CTRL/power</code> を 8 から 5 に変えるだけで極軸周りの対称数と突起形状が切り替わります。</p>
@@ -58,14 +58,14 @@
       <div class="pair">
         <figure>
           <a href="assets/examples/V02-0.webp"><img src="assets/examples/V02-0.webp" width="768" height="480" loading="lazy" alt="V02 四元数Julia W=0.11 OpenVDB (vs=0.003)"></a>
-          <figcaption>Slice W = 0.11 ／ <b>808×668×598</b>（237.6 MiB / 1.84秒 / 712万面）</figcaption>
+          <figcaption>Slice W = 0.11 ／ <b>808×668×598</b>（RAM 237.6 MiB / 1.84秒 / 712万面）</figcaption>
         </figure>
         <figure>
           <a href="assets/examples/V02-edit.webp"><img src="assets/examples/V02-edit.webp" width="768" height="480" loading="lazy" alt="V02 四元数Julia W=0.32 OpenVDB (vs=0.003)"></a>
-          <figcaption>Slice W = 0.32 ／ <b>739×639×561</b>（207.9 MiB / 1.46秒 / 592万面）</figcaption>
+          <figcaption>Slice W = 0.32 ／ <b>739×639×561</b>（RAM 207.9 MiB / 1.46秒 / 592万面）</figcaption>
         </figure>
       </div>
-      <p>4次元座標の第4成分 <code>CTRL/slice_w</code> を動かすことで、3次元空間に現れるアーチの層構造が連続的に変化します。接写構図でも <code>vs = 0.003</code>（約1.8秒・238 MiB）で薄い帯と隙間が途切れずに残ります。</p>
+      <p>4次元座標の第4成分 <code>CTRL/slice_w</code> を動かすことで、3次元空間に現れるアーチの層構造が連続的に変化します。接写構図でも <code>vs = 0.003</code>（約1.8秒・RAM 238 MiB）で薄い帯と隙間が途切れずに残ります。</p>
     </section>
 
     <section class="recipe-card" id="V03">
@@ -74,11 +74,11 @@
       <div class="pair">
         <figure>
           <a href="assets/examples/V03-0.webp"><img src="assets/examples/V03-0.webp" width="768" height="480" loading="lazy" alt="V03 Field 008 Fold Twist=0 OpenVDB"></a>
-          <figcaption>基準（Twist = 0 / Iso = 0） ／ <b>1025×777×923</b>（989.0 MiB / 8.64秒 / 4,340万面）</figcaption>
+          <figcaption>基準（Twist = 0 / Iso = 0） ／ <b>1025×777×923</b>（RAM 989.0 MiB / 8.64秒 / 4,340万面）</figcaption>
         </figure>
         <figure>
           <a href="assets/examples/V03-edit.webp"><img src="assets/examples/V03-edit.webp" width="768" height="480" loading="lazy" alt="V03 Field 008 Fold Twist=0.70 rad OpenVDB"></a>
-          <figcaption>Twist = 0.70 rad（Iso = 0） ／ <b>899×673×795</b>（677.5 MiB / 6.31秒 / 3,042万面）</figcaption>
+          <figcaption>Twist = 0.70 rad（Iso = 0） ／ <b>899×673×795</b>（RAM 677.5 MiB / 6.31秒 / 3,042万面）</figcaption>
         </figure>
       </div>
       <p>ポリゴン経由の <code>VDB From Polygons</code> 往復を行わず、連続距離場 <code>field(@P)</code> を直接ナローバンド VDB SDF として評価しています。<code>Iso = 0</code> を保ったまま幾何パラメータ（<code>CTRL/fold_angle</code>）を 0.70 rad 回転させることで、表面の微細な結晶彫刻を一切損なわずに全体の層構造と開口の配置を大きく変えられます。</p>
@@ -108,7 +108,7 @@
     </section>
 
     <div class="links">
-      <a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB サンプル ZIP（35.6 KiB）</a>
+      <a class="button primary" href="downloads/VDB_Houdini.zip" download>OpenVDB サンプル ZIP（35.8 KiB）</a>
       <a class="button" href="downloads.html#vdb">.vdb 書き出し手順</a>
       <a class="button" href="index.html#vdb">作例一覧へ</a>
     </div>
